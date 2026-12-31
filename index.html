@@ -1,123 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TSVAGACHECK</title>
+<meta name="theme-color" content="#102b23">
+<title>TSVAGACHECK | Discover. Check. Connect.</title>
 
 <style>
-* { box-sizing: border-box; }
-
+:root {
+  --dark:#102b23;
+  --green:#237653;
+  --mint:#8ee2b1;
+  --bg:#f4f5f2;
+  --white:#fff;
+  --muted:#718078;
+  --border:#e5eae6;
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f5f2;
-  color: #102b23;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
 }
-
 header {
-  background: #102b23;
-  color: white;
-  padding: 25px 20px;
+  background:var(--dark);
+  color:white;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 1px;
+.brand {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:.5px;
 }
-
-.logo span { color: #8ee2b1; }
-
-header p {
-  color: #c9ddd2;
-  margin-bottom: 0;
+.brand span {color:var(--mint)}
+.tagline {
+  font-size:11px;
+  color:var(--mint);
+  margin-top:5px;
 }
-
+.bell {
+  width:42px;height:42px;
+  border:1px solid #476257;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
 main {
-  padding: 22px;
-  max-width: 650px;
-  margin: auto;
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  padding:20px 16px 105px;
 }
-
-h2 { margin-top: 10px; }
-
-.search {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 16px;
+.welcome h1 {
+  font-size:27px;
+  margin:8px 0;
 }
-
-.actions {
-  display: flex;
-  gap: 10px;
-  margin: 15px 0;
+.muted {
+  color:var(--muted);
+  line-height:1.6;
+  font-size:14px;
 }
-
-button {
-  background: #102b23;
-  color: white;
-  border: 0;
-  padding: 14px;
-  border-radius: 9px;
-  font-size: 15px;
-  cursor: pointer;
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:22px 0;
 }
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.step {
+  background:#e4eee8;
+  border-radius:12px;
+  text-align:center;
+  padding:13px 5px;
+  font-size:12px;
+  font-weight:bold;
 }
-
-.actions button { flex: 1; }
-
+.step b {
+  display:block;
+  margin-bottom:5px;
+  font-size:17px;
+}
 .card {
-  background: white;
-  padding: 18px;
-  border-radius: 13px;
-  margin-top: 18px;
-  box-shadow: 0 3px 12px #0000000c;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  margin:17px 0;
 }
-
-.card p {
-  color: #52645a;
-  line-height: 1.5;
+.card h2,.card h3 {margin-top:0}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:25px 0 13px;
 }
-
+.section-heading h2 {
+  font-size:18px;
+  margin:0;
+}
+.search {
+  display:flex;
+  gap:8px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #dce3de;
+  border-radius:10px;
+  padding:14px;
+  font-size:15px;
+  background:white;
+  font-family:inherit;
+}
+.search input {min-width:0}
+button {
+  border:0;
+  background:var(--dark);
+  color:white;
+  border-radius:10px;
+  padding:13px 16px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+.search button {background:var(--green)}
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.category {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px 5px;
+  text-align:center;
+  cursor:pointer;
+}
+.category:active {background:#e4eee8}
+.category .emoji {
+  display:block;
+  font-size:25px;
+  margin-bottom:8px;
+}
+.category strong {font-size:12px}
 label {
-  display: block;
-  margin: 14px 0 7px;
-  font-weight: bold;
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:14px 0 7px;
 }
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-textarea { min-height: 90px; }
-
+textarea {min-height:105px;resize:vertical}
 .submit {
-  width: 100%;
-  background: #18784f;
-  margin-top: 17px;
+  width:100%;
+  background:var(--green);
+  margin-top:17px;
+  padding:16px;
 }
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68756e;
-  font-size: 13px;
-}
-
 #message {
-  color: #18784f;
-  font-weight: bold;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.status-card {
+  background:#edf5ef;
+  border-radius:12px;
+  padding:14px;
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.5;
+}
+.example-label {
+  display:inline-block;
+  background:#edf1ed;
+  padding:6px 9px;
+  border-radius:20px;
+  color:#526259;
+  font-size:11px;
+  font-weight:bold;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:5;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:11px 3px calc(11px + env(safe-area-inset-bottom));
+}
+nav a {
+  text-decoration:none;
+  color:#718078;
+  text-align:center;
+  font-size:11px;
+  font-weight:bold;
+}
+nav a span {
+  display:block;
+  font-size:20px;
+  margin-bottom:4px;
+}
+nav a.active {color:var(--green)}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:20px;
+}
+@media(min-width:600px) {
+  .categories {grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -125,88 +227,153 @@ footer {
 <body>
 
 <header>
-  <div class="logo">TSVAGA<span>CHECK</span></div>
-  <p>Check first. Buy with confidence.</p>
+  <div>
+    <div class="brand">TSVAGA<span>CHECK</span></div>
+    <div class="tagline">CHECK FIRST. BUY WITH CONFIDENCE.</div>
+  </div>
+  <div class="bell" aria-label="Notifications">♧</div>
 </header>
 
 <main>
 
-<h2>Find what you need.</h2>
-<p>Discover products and services around Chegutu and beyond.</p>
+<section class="welcome" id="home">
+  <p class="muted">YOUR LOCAL DISCOVERY PLATFORM</p>
+  <h1>Welcome to TSVAGACHECK 👋</h1>
+  <p class="muted">
+    Discover products and services. Check availability.
+    Connect directly with sellers and service providers.
+  </p>
+</section>
 
-<input
-  class="search"
-  id="search"
-  placeholder="What are you looking for?"
->
+<section class="steps">
+  <div class="step"><b>01</b>Discover</div>
+  <div class="step"><b>02</b>Check</div>
+  <div class="step"><b>03</b>Connect</div>
+</section>
 
-<div class="actions">
-  <button type="button" onclick="choose('product')">Products</button>
-  <button type="button" onclick="choose('service')">Services</button>
-</div>
+<section id="discover">
+  <div class="section-heading">
+    <h2>What are you looking for?</h2>
+  </div>
+  <div class="search">
+    <input id="quickSearch"
+      placeholder="Search products or services..."
+      aria-label="Search products or services">
+    <button type="button" id="searchButton">Search</button>
+  </div>
+</section>
 
-<div class="card">
+<section id="categories">
+  <div class="section-heading">
+    <h2>Explore categories</h2>
+  </div>
 
-<h3>Submit a request</h3>
-<p>Tell us what you're looking for. We'll help you check with sellers.</p>
+  <div class="categories">
+    <div class="category" data-category="Fashion">
+      <span class="emoji">👕</span><strong>Fashion</strong>
+    </div>
+    <div class="category" data-category="Shoes">
+      <span class="emoji">👟</span><strong>Shoes</strong>
+    </div>
+    <div class="category" data-category="Electronics">
+      <span class="emoji">📱</span><strong>Electronics</strong>
+    </div>
+    <div class="category" data-category="Home and Living">
+      <span class="emoji">🏠</span><strong>Home & Living</strong>
+    </div>
+    <div class="category" data-category="Services">
+      <span class="emoji">🛠️</span><strong>Services</strong>
+    </div>
+    <div class="category" data-category="Food and Drinks">
+      <span class="emoji">🍔</span><strong>Food & Drinks</strong>
+    </div>
+    <div class="category" data-category="Groceries">
+      <span class="emoji">🛒</span><strong>Groceries</strong>
+    </div>
+    <div class="category" data-category="Other">
+      <span class="emoji">✨</span><strong>Others</strong>
+    </div>
+  </div>
+</section>
 
-<form id="requestForm">
+<section class="card" id="request">
+  <h2>Submit a request</h2>
+  <p class="muted">
+    Tell us what you need and we'll help you check available options.
+  </p>
 
-<label>Your name</label>
-<input
-  id="name"
-  required
-  maxlength="100"
-  placeholder="Enter your name"
->
+  <form id="requestForm">
+    <label for="customerName">Your name</label>
+    <input id="customerName" maxlength="100"
+      placeholder="Enter your name" required>
 
-<label>What do you need?</label>
-<select id="type" required>
-  <option value="product">Product</option>
-  <option value="service">Service</option>
-</select>
+    <label for="type">What do you need?</label>
+    <select id="type" required>
+      <option value="product">A product</option>
+      <option value="service">A service</option>
+    </select>
 
-<label>Describe your request</label>
-<textarea
-  id="details"
-  required
-  maxlength="500"
-  placeholder="Describe what you need"
-></textarea>
+    <label for="description">Describe your request</label>
+    <textarea id="description" maxlength="500"
+      placeholder="Example: Nike Air Force 1, size 8..."
+      required></textarea>
 
-<label>Your location</label>
-<input
-  id="location"
-  value="Chegutu"
-  maxlength="100"
-  required
->
+    <label for="location">Your location</label>
+    <input id="location" maxlength="100"
+      value="Chegutu" required>
 
-<button class="submit" type="submit">
-  Submit request
-</button>
+    <button class="submit" id="submitButton" type="submit">
+      Submit request
+    </button>
 
-</form>
+    <p id="message" role="status" aria-live="polite"></p>
+  </form>
+</section>
 
-<p id="message" role="status"></p>
+<section class="card" id="results">
+  <h3>Discover checked options</h3>
+  <p class="muted">
+    Seller listings will appear here once sellers have confirmed
+    their current availability and prices.
+  </p>
+  <div class="status-card">
+    <strong>Seller confirmation matters.</strong><br>
+    We will display confirmation times and avoid presenting
+    unverified offers as confirmed listings.
+  </div>
+</section>
 
-</div>
+<section class="card" id="myrequests">
+  <h3>My requests</h3>
+  <p class="muted">
+    Your requests are submitted to our database. A personal
+    request-history screen will be added in a later release.
+  </p>
+</section>
 
-<div class="card">
+<section class="card" id="business">
+  <h3>Business account</h3>
+  <p class="muted">
+    Are you a local seller or service provider?
+    Business registration and seller tools are planned for
+    the next development stage.
+  </p>
+</section>
 
-<h3>How TSVAGACHECK works</h3>
-<p>1. Tell us what you need.</p>
-<p>2. We contact relevant sellers.</p>
-<p>3. We share their confirmed information with you.</p>
-<p><strong>Note:</strong> Seller availability and prices must be confirmed.</p>
-
-</div>
+<footer>
+  TSVAGACHECK © 2026 · Zimbabwe<br>
+  Discover. Check. Connect.
+</footer>
 
 </main>
 
-<footer>
-© 2026 TSVAGACHECK · Zimbabwe
-</footer>
+<nav>
+  <a class="active" href="#home"><span>⌂</span>Home</a>
+  <a href="#categories"><span>▦</span>Categories</a>
+  <a href="#request"><span>＋</span>Request</a>
+  <a href="#myrequests"><span>▤</span>My requests</a>
+  <a href="#business"><span>♙</span>Business</a>
+</nav>
 
 <script type="module">
 
@@ -216,7 +383,8 @@ import { initializeApp } from
 import {
   getFirestore,
   collection,
-  addDoc
+  addDoc,
+  serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -232,62 +400,106 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-window.choose = function(type) {
-  document.getElementById("type").value = type;
-  document.getElementById("search").focus();
-};
-
 const form = document.getElementById("requestForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+function setRequestDetails(category) {
+  document.getElementById("type").value =
+    category === "Services" ? "service" : "product";
+
+  document.getElementById("description").value =
+    category + ": ";
+
+  document.getElementById("request").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  document.getElementById("description").focus();
+}
+
+document.querySelectorAll(".category").forEach(function(item) {
+  item.addEventListener("click", function() {
+    setRequestDetails(item.dataset.category);
+  });
+});
+
+function searchRequest() {
+  const query = document.getElementById("quickSearch").value.trim();
+
+  if (!query) {
+    message.textContent = "Enter a product or service to search for.";
+    message.style.color = "#a15b13";
+    return;
+  }
+
+  document.getElementById("description").value = query;
+  document.getElementById("type").value = "product";
+
+  document.getElementById("request").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+document.getElementById("searchButton").addEventListener(
+  "click", searchRequest
+);
+
+document.getElementById("quickSearch").addEventListener(
+  "keydown", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchRequest();
+    }
+  }
+);
 
 form.addEventListener("submit", async function(event) {
-
   event.preventDefault();
 
-  const message = document.getElementById("message");
-  const button = form.querySelector('button[type="submit"]');
+  message.textContent = "Sending your request to TSVAGACHECK...";
+  message.style.color = "#526259";
 
-  button.disabled = true;
-  message.textContent = "Submitting your request...";
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
 
   const requestData = {
-    customerName: document.getElementById("name").value.trim(),
-    requestType: document.getElementById("type").value,
-    description: document.getElementById("details").value.trim(),
+    customerName: document.getElementById("customerName").value.trim(),
+    description: document.getElementById("description").value.trim(),
     location: document.getElementById("location").value.trim(),
+    requestType: document.getElementById("type").value,
     status: "pending"
   };
 
   try {
-
-    await addDoc(
+    const result = await addDoc(
       collection(db, "requests"),
       requestData
     );
 
+    message.style.color = "#18784f";
     message.textContent =
-      "Your request has been submitted successfully!";
+      "Your request was successfully received! Reference: " +
+      result.id;
 
     form.reset();
-
     document.getElementById("location").value = "Chegutu";
 
   } catch (error) {
+    console.error("TSVAGACHECK Firebase error:", error);
 
-    console.error("Firebase error:", error);
-
+    message.style.color = "#b42318";
     message.textContent =
-      "Request could not be submitted. Please try again.";
+      "We could not submit your request. Please try again. Error: " +
+      error.code;
 
   } finally {
-
-    button.disabled = false;
-
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit request";
   }
-
 });
 
 </script>
 
 </body>
 </html>
-
