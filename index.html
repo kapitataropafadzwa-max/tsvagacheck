@@ -1,96 +1,293 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TSVAGACHECK</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f2;color:#102b23}
-header{background:#102b23;color:white;padding:25px 20px}
-.logo{font-size:25px;font-weight:800;letter-spacing:1px}
-.logo span{color:#8ee2b1}
-header p{color:#c9ddd2;margin-bottom:0}
-main{padding:22px;max-width:650px;margin:auto}
-h2{margin-top:10px}
-.search{width:100%;padding:15px;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.actions{display:flex;gap:10px;margin:15px 0}
-button{background:#102b23;color:white;border:0;padding:14px;border-radius:9px;font-size:15px;cursor:pointer}
-.actions button{flex:1}
-.card{background:white;padding:18px;border-radius:13px;margin-top:18px;box-shadow:0 3px 12px #0000000c}
-.card p{color:#52645a;line-height:1.5}
-label{display:block;margin:14px 0 7px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-textarea{min-height:90px}
-.submit{width:100%;background:#18784f;margin-top:17px}
-footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
-#message{color:#18784f;font-weight:bold}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f5f2;
+  color: #102b23;
+}
+
+header {
+  background: #102b23;
+  color: white;
+  padding: 25px 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span { color: #8ee2b1; }
+
+header p {
+  color: #c9ddd2;
+  margin-bottom: 0;
+}
+
+main {
+  padding: 22px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h2 { margin-top: 10px; }
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+button {
+  background: #102b23;
+  color: white;
+  border: 0;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions button { flex: 1; }
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 13px;
+  margin-top: 18px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.card p {
+  color: #52645a;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+textarea { min-height: 90px; }
+
+.submit {
+  width: 100%;
+  background: #18784f;
+  margin-top: 17px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68756e;
+  font-size: 13px;
+}
+
+#message {
+  color: #18784f;
+  font-weight: bold;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">TSVAGA<span>CHECK</span></div>
-<p>Check first. Buy with confidence.</p>
+  <div class="logo">TSVAGA<span>CHECK</span></div>
+  <p>Check first. Buy with confidence.</p>
 </header>
 
 <main>
+
 <h2>Find what you need.</h2>
 <p>Discover products and services around Chegutu and beyond.</p>
 
-<input class="search" id="search" placeholder="What are you looking for?">
+<input
+  class="search"
+  id="search"
+  placeholder="What are you looking for?"
+>
 
 <div class="actions">
-<button onclick="choose('Product')">Products</button>
-<button onclick="choose('Service')">Services</button>
+  <button type="button" onclick="choose('product')">Products</button>
+  <button type="button" onclick="choose('service')">Services</button>
 </div>
 
 <div class="card">
+
 <h3>Submit a request</h3>
 <p>Tell us what you're looking for. We'll help you check with sellers.</p>
 
 <form id="requestForm">
+
 <label>Your name</label>
-<input id="name" required placeholder="Enter your name">
+<input
+  id="name"
+  required
+  maxlength="100"
+  placeholder="Enter your name"
+>
 
 <label>What do you need?</label>
-<select id="type">
-<option>Product</option>
-<option>Service</option>
+<select id="type" required>
+  <option value="product">Product</option>
+  <option value="service">Service</option>
 </select>
 
 <label>Describe your request</label>
-<textarea id="details" required placeholder="Describe what you need"></textarea>
+<textarea
+  id="details"
+  required
+  maxlength="500"
+  placeholder="Describe what you need"
+></textarea>
 
 <label>Your location</label>
-<input id="location" value="Chegutu">
+<input
+  id="location"
+  value="Chegutu"
+  maxlength="100"
+  required
+>
 
-<button class="submit" type="submit">Submit request</button>
+<button class="submit" type="submit">
+  Submit request
+</button>
+
 </form>
-<p id="message"></p>
+
+<p id="message" role="status"></p>
+
 </div>
 
 <div class="card">
+
 <h3>How TSVAGACHECK works</h3>
 <p>1. Tell us what you need.</p>
 <p>2. We contact relevant sellers.</p>
 <p>3. We share their confirmed information with you.</p>
-<p><strong>Note:</strong> This is an early demo. Requests are not yet sent to a live server.</p>
+<p><strong>Note:</strong> Seller availability and prices must be confirmed.</p>
+
 </div>
+
 </main>
 
-<footer>© 2026 TSVAGACHECK · Zimbabwe</footer>
+<footer>
+© 2026 TSVAGACHECK · Zimbabwe
+</footer>
 
-<script>
-function choose(type){
-document.getElementById('type').value=type;
-document.getElementById('search').focus();
-}
-document.getElementById('requestForm').addEventListener('submit',function(e){
-e.preventDefault();
-document.getElementById('message').textContent=
-"Demo request prepared! Live submission will be added next.";
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCavM774a0gc_y6kHGEP88_woKPu3j4L-Q",
+  authDomain: "tsvagacheck-c57dd.firebaseapp.com",
+  projectId: "tsvagacheck-c57dd",
+  storageBucket: "tsvagacheck-c57dd.firebasestorage.app",
+  messagingSenderId: "1027163231595",
+  appId: "1:1027163231595:web:0f69b1149c99330b73682e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.choose = function(type) {
+  document.getElementById("type").value = type;
+  document.getElementById("search").focus();
+};
+
+const form = document.getElementById("requestForm");
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const message = document.getElementById("message");
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  message.textContent = "Submitting your request...";
+
+  const requestData = {
+    customerName: document.getElementById("name").value.trim(),
+    requestType: document.getElementById("type").value,
+    description: document.getElementById("details").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    status: "pending"
+  };
+
+  try {
+
+    await addDoc(
+      collection(db, "requests"),
+      requestData
+    );
+
+    message.textContent =
+      "Your request has been submitted successfully!";
+
+    form.reset();
+
+    document.getElementById("location").value = "Chegutu";
+
+  } catch (error) {
+
+    console.error("Firebase error:", error);
+
+    message.textContent =
+      "Request could not be submitted. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
 });
+
 </script>
+
 </body>
 </html>
+
