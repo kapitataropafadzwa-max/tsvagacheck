@@ -3,880 +3,365 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b23">
-<title>TSVAGACHECK | Discover. Check. Connect.</title>
-
+<title>TSVAGACHECK</title>
 <style>
-:root {
-  --dark:#102b23;
-  --green:#237653;
-  --mint:#8ee2b1;
-  --bg:#f4f5f2;
-  --white:#fff;
-  --muted:#718078;
-  --border:#e5eae6;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
-header {
-  background:var(--dark);
-  color:white;
-  padding:18px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.brand {
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-.brand span {color:var(--mint)}
-.tagline {
-  font-size:11px;
-  color:var(--mint);
-  margin-top:5px;
-}
-.bell {
-  width:42px;
-  height:42px;
-  border:1px solid #476257;
-  border-radius:50%;
-  background:transparent;
-  color:white;
-  font-size:20px;
-}
-main {
-  max-width:760px;
-  margin:auto;
-  padding:20px 16px 105px;
-}
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px;
-  margin:17px 0;
-}
-h1 {font-size:27px}
-h2,h3 {margin-top:0}
-.muted {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-}
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:15px 0 7px;
-}
-input,select,textarea {
-  width:100%;
-  border:1px solid #dce3de;
-  border-radius:10px;
-  padding:14px;
-  font-size:15px;
-  background:white;
-  font-family:inherit;
-}
-button {
-  border:0;
-  background:var(--dark);
-  color:white;
-  border-radius:10px;
-  padding:14px 16px;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-}
-button:disabled {opacity:.6}
-.primary {
-  width:100%;
-  background:var(--green);
-  margin-top:18px;
-}
-.secondary {
-  background:#e4eee8;
-  color:var(--dark);
-}
-.auth-tabs {
-  display:flex;
-  gap:8px;
-  margin-bottom:20px;
-}
-.auth-tabs button {
-  flex:1;
-}
-.auth-tabs .selected {
-  background:var(--green);
-}
-.hidden {display:none!important}
-#authMessage,#message {
-  font-size:14px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:22px 0;
-}
-.step {
-  background:#e4eee8;
-  border-radius:12px;
-  text-align:center;
-  padding:13px 5px;
-  font-size:12px;
-  font-weight:bold;
-}
-.step b {
-  display:block;
-  margin-bottom:5px;
-  font-size:17px;
-}
-.section-heading {
-  margin:25px 0 13px;
-}
-.section-heading h2 {font-size:18px}
-.search {
-  display:flex;
-  gap:8px;
-}
-.search input {min-width:0}
-.search button {background:var(--green)}
-.categories {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.category {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:15px 5px;
-  text-align:center;
-  cursor:pointer;
-}
-.category .emoji {
-  display:block;
-  font-size:25px;
-  margin-bottom:8px;
-}
-.category strong {font-size:12px}
-textarea {min-height:105px}
-.submit {
-  width:100%;
-  background:var(--green);
-  margin-top:17px;
-}
-.status-card {
-  background:#edf5ef;
-  border-radius:12px;
-  padding:14px;
-  font-size:13px;
-  line-height:1.6;
-}
-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:5;
-  background:white;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  padding:11px 3px calc(11px + env(safe-area-inset-bottom));
-}
-nav a {
-  text-decoration:none;
-  color:#718078;
-  text-align:center;
-  font-size:11px;
-  font-weight:bold;
-}
-nav a span {
-  display:block;
-  font-size:20px;
-  margin-bottom:4px;
-}
-nav a.active {color:var(--green)}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:20px;
-}
-@media(min-width:600px) {
-  .categories {grid-template-columns:repeat(4,1fr)}
-}
+:root{--dark:#102b23;--green:#237653;--mint:#8ee2b1;--bg:#f4f5f2;--muted:#718078;--border:#e5eae6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+header{background:var(--dark);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:900}.brand span{color:var(--mint)}
+.tagline{font-size:10px;color:var(--mint);margin-top:5px}
+.bell{position:relative;border:1px solid #587064;border-radius:50%;background:transparent;color:white;width:44px;height:44px;font-size:21px}
+#unread{position:absolute;right:-3px;top:-5px;background:#e34b4b;color:white;border-radius:20px;font-size:10px;padding:3px 5px}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:17px;margin:15px 0}
+h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin-top:0}h3{font-size:16px}
+.muted,.small{color:var(--muted);font-size:13px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce3de;border-radius:9px;font-size:15px;font-family:inherit;background:white}
+textarea{min-height:100px}
+button{border:0;border-radius:9px;background:var(--dark);color:white;padding:13px 15px;font-weight:bold;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55}
+.primary{background:var(--green);width:100%;margin-top:15px}
+.secondary{background:#e4eee8;color:var(--dark)}
+.hidden{display:none!important}
+.msg{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.category{background:white;border:1px solid var(--border);border-radius:12px;padding:14px 4px;text-align:center;cursor:pointer;font-size:12px;font-weight:bold}
+.category span{display:block;font-size:24px;margin-bottom:7px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.step{background:#e4eee8;border-radius:10px;padding:13px 4px;text-align:center;font-size:12px;font-weight:bold}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.request-card,.notification{border:1px solid var(--border);border-radius:11px;padding:13px;margin:10px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.status{display:inline-block;background:#e4eee8;padding:5px 9px;border-radius:20px;font-weight:bold;font-size:11px}
+.unread-note{border-left:4px solid var(--green);background:#f0f7f2}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav a{text-decoration:none;color:var(--muted);font-size:10px;text-align:center;font-weight:bold}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+@media(min-width:600px){.categories{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div>
-    <div class="brand">TSVAGA<span>CHECK</span></div>
-    <div class="tagline">CHECK FIRST. BUY WITH CONFIDENCE.</div>
-  </div>
-  <button class="bell" id="bellButton" aria-label="Notifications">♧</button>
+ <div>
+  <div class="brand">TSVAGA<span>CHECK</span></div>
+  <div class="tagline">CHECK FIRST. BUY WITH CONFIDENCE.</div>
+ </div>
+ <button class="bell" id="bellButton" type="button" aria-label="Notifications">♧<span id="unread" class="hidden">0</span></button>
 </header>
 
 <main>
-
-<!-- AUTHENTICATION -->
-
 <section id="authScreen" class="card">
-  <h1>Welcome to TSVAGACHECK 👋</h1>
-  <p class="muted">
-    Discover products and services. Check availability.
-    Connect with confidence.
-  </p>
+ <h1>Welcome to TSVAGACHECK</h1>
+ <p class="muted">Sign in or create your customer account to discover products, submit requests and follow updates.</p>
+ <div style="display:flex;gap:8px">
+  <button id="showLogin" class="secondary" type="button">Sign in</button>
+  <button id="showRegister" type="button">Create account</button>
+ </div>
 
-  <div class="auth-tabs">
-    <button type="button" id="loginTab" class="selected">Sign in</button>
-    <button type="button" id="registerTab" class="secondary">Create account</button>
-  </div>
+ <form id="registerForm">
+  <h2 style="margin-top:20px">Create your account</h2>
+  <label for="regUsername">Choose a username</label>
+  <input id="regUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="e.g. tasha_01" required>
+  <p class="small">3–20 letters, numbers or underscores.</p>
+  <label for="regEmail">Email address</label>
+  <input id="regEmail" type="email" autocomplete="email" required>
+  <label for="regPhone">Phone number (optional)</label>
+  <input id="regPhone" type="tel" autocomplete="tel" placeholder="Your phone number">
+  <label for="regPassword">Password</label>
+  <input id="regPassword" type="password" minlength="8" autocomplete="new-password" required>
+  <label for="regConfirm">Confirm password</label>
+  <input id="regConfirm" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="primary" id="registerButton">Create account</button>
+ </form>
 
-  <form id="loginForm">
-    <label for="loginEmail">Email address</label>
-    <input id="loginEmail" type="email" autocomplete="email" required>
-
-    <label for="loginPassword">Password</label>
-    <input id="loginPassword" type="password"
-      autocomplete="current-password" required>
-
-    <button class="primary" type="submit" id="loginButton">
-      Sign in
-    </button>
-
-    <p style="text-align:center">
-      <button type="button" class="secondary" id="forgotButton">
-        Forgot password?
-      </button>
-    </p>
-  </form>
-
-  <form id="registerForm" class="hidden">
-    <label for="registerUsername">Choose your username</label>
-    <input id="registerUsername"
-      type="text"
-      minlength="3"
-      maxlength="20"
-      pattern="[A-Za-z0-9_]+"
-      autocomplete="username"
-      placeholder="Example: tinashe_01"
-      required>
-
-    <p class="muted">
-      Use 3–20 characters: letters, numbers and underscores.
-    </p>
-
-    <label for="registerEmail">Email address</label>
-    <input id="registerEmail"
-      type="email"
-      autocomplete="email"
-      placeholder="Enter your email"
-      required>
-
-    <label for="registerPassword">Create password</label>
-    <input id="registerPassword"
-      type="password"
-      minlength="8"
-      autocomplete="new-password"
-      placeholder="At least 8 characters"
-      required>
-
-    <label for="confirmPassword">Confirm password</label>
-    <input id="confirmPassword"
-      type="password"
-      minlength="8"
-      autocomplete="new-password"
-      required>
-
-    <p class="small-note muted">
-      Your registration email will also be used for password recovery.
-    </p>
-
-    <button class="primary" type="submit" id="registerButton">
-      Create my account
-    </button>
-  </form>
-
-  <p id="authMessage" role="status" aria-live="polite"></p>
+ <form id="loginForm" class="hidden">
+  <h2 style="margin-top:20px">Sign in</h2>
+  <label for="loginEmail">Email address</label>
+  <input id="loginEmail" type="email" autocomplete="email" required>
+  <label for="loginPassword">Password</label>
+  <input id="loginPassword" type="password" autocomplete="current-password" required>
+  <button class="primary" id="loginButton">Sign in</button>
+  <button class="secondary" id="forgotButton" type="button" style="width:100%;margin-top:9px">Forgot password?</button>
+ </form>
+ <p id="authMessage" class="msg" role="status"></p>
 </section>
 
-<!-- CUSTOMER HOMEPAGE -->
-
-<div id="customerApp" class="hidden">
-
-<section class="welcome" id="home">
+<div id="appScreen" class="hidden">
+ <section class="welcome" id="home">
   <p class="muted">YOUR LOCAL DISCOVERY PLATFORM</p>
-  <h1>Welcome back, <span id="customerUsername"></span> 👋</h1>
-  <p class="muted">
-    Discover products and services. Check availability.
-    Connect directly with sellers and service providers.
-  </p>
-</section>
+  <h1>Welcome back, <span id="welcomeName">Customer</span> 👋</h1>
+  <p class="muted">Discover products and services. Check availability. Connect with sellers and service providers.</p>
+  <button class="secondary" id="signOutButton" type="button">Sign out</button>
+ </section>
 
-<section class="steps">
+ <section class="steps">
   <div class="step"><b>01</b>Discover</div>
   <div class="step"><b>02</b>Check</div>
   <div class="step"><b>03</b>Connect</div>
-</section>
+ </section>
 
-<section id="discover">
-  <div class="section-heading">
-    <h2>What are you looking for?</h2>
+ <section id="discover">
+  <h2>What are you looking for?</h2>
+  <div style="display:flex;gap:8px">
+   <input id="quickSearch" placeholder="Search products or services...">
+   <button id="searchButton" type="button">Search</button>
   </div>
-  <div class="search">
-    <input id="quickSearch"
-      placeholder="Search products or services...">
-    <button type="button" id="searchButton">Search</button>
-  </div>
-</section>
+ </section>
 
-<section id="categories">
-  <div class="section-heading">
-    <h2>Explore categories</h2>
-  </div>
-
+ <section id="categories">
+  <h2 style="margin-top:25px">Explore categories</h2>
   <div class="categories">
-    <div class="category" data-category="Fashion">
-      <span class="emoji">👕</span><strong>Fashion</strong>
-    </div>
-    <div class="category" data-category="Shoes">
-      <span class="emoji">👟</span><strong>Shoes</strong>
-    </div>
-    <div class="category" data-category="Electronics">
-      <span class="emoji">📱</span><strong>Electronics</strong>
-    </div>
-    <div class="category" data-category="Home and Living">
-      <span class="emoji">🏠</span><strong>Home & Living</strong>
-    </div>
-    <div class="category" data-category="Services">
-      <span class="emoji">🛠️</span><strong>Services</strong>
-    </div>
-    <div class="category" data-category="Food and Drinks">
-      <span class="emoji">🍔</span><strong>Food & Drinks</strong>
-    </div>
-    <div class="category" data-category="Groceries">
-      <span class="emoji">🛒</span><strong>Groceries</strong>
-    </div>
-    <div class="category" data-category="Other">
-      <span class="emoji">✨</span><strong>Others</strong>
-    </div>
+   <div class="category" data-category="Fashion"><span>👕</span>Fashion</div>
+   <div class="category" data-category="Shoes"><span>👟</span>Shoes</div>
+   <div class="category" data-category="Electronics"><span>📱</span>Electronics</div>
+   <div class="category" data-category="Home and Living"><span>🏠</span>Home & Living</div>
+   <div class="category" data-category="Services"><span>🛠️</span>Services</div>
+   <div class="category" data-category="Food and Drinks"><span>🍔</span>Food & Drinks</div>
+   <div class="category" data-category="Groceries"><span>🛒</span>Groceries</div>
+   <div class="category" data-category="Other"><span>✨</span>Others</div>
   </div>
-</section>
+ </section>
 
-<section class="card" id="request">
+ <section class="card" id="request">
   <h2>Submit a request</h2>
-  <p class="muted">
-    Tell us what you need and we'll help you check available options.
-  </p>
-
+  <p class="muted">Tell us what you need and we'll check available options.</p>
   <form id="requestForm">
-    <label for="customerName">Your name</label>
-    <input id="customerName" maxlength="100" required>
-
-    <label for="type">What do you need?</label>
-    <select id="type" required>
-      <option value="product">A product</option>
-      <option value="service">A service</option>
-    </select>
-
-    <label for="description">Describe your request</label>
-    <textarea id="description" maxlength="500"
-      placeholder="Example: Nike Air Force 1, size 8..."
-      required></textarea>
-
-    <label for="location">Your location</label>
-    <input id="location" maxlength="100" value="Chegutu" required>
-
-    <button class="submit" type="submit" id="submitButton">
-      Submit request
-    </button>
-
-    <p id="message" role="status" aria-live="polite"></p>
+   <label for="customerName">Your name</label>
+   <input id="customerName" maxlength="100" required>
+   <label for="requestType">What do you need?</label>
+   <select id="requestType">
+    <option value="product">A product</option>
+    <option value="service">A service</option>
+   </select>
+   <label for="description">Describe your request</label>
+   <textarea id="description" maxlength="500" placeholder="Tell us exactly what you need..." required></textarea>
+   <label for="location">Your location</label>
+   <input id="location" maxlength="100" value="Chegutu" required>
+   <button class="primary" id="submitButton">Submit request</button>
+   <p id="requestMessage" class="msg" role="status"></p>
   </form>
-</section>
+ </section>
 
-<section class="card" id="results">
-  <h3>Discover checked options</h3>
-  <p class="muted">
-    Seller listings will appear here once sellers have confirmed
-    their current availability and prices.
-  </p>
-  <div class="status-card">
-    <strong>Seller confirmation matters.</strong><br>
-    We will display confirmation times and avoid presenting
-    unverified offers as confirmed listings.
-  </div>
-</section>
+ <section class="card" id="myrequests">
+  <h2>My Requests</h2>
+  <p class="muted">Your requests and their latest progress will appear here automatically.</p>
+  <div id="myRequestsList"><p class="small">Loading your requests...</p></div>
+ </section>
 
-<section class="card" id="myrequests">
-  <h3>My requests</h3>
-  <p class="muted">
-    Your requests will be linked to your customer account.
-    Request history and progress will be connected in the next stage.
-  </p>
-</section>
+ <section class="card" id="notifications">
+  <h2>Notifications</h2>
+  <p class="muted">Messages and updates from TSVAGACHECK will appear here.</p>
+  <div id="notificationList"><p class="small">No notifications yet.</p></div>
+ </section>
 
-<section class="card" id="business">
-  <h3>Business account</h3>
-  <p class="muted">
-    Are you a local seller or service provider?
-    Business registration and seller tools are planned for
-    the next development stage.
-  </p>
-</section>
-
-<section class="card">
-  <h3>My account</h3>
-  <p class="muted">
-    Signed in as <strong id="accountEmail"></strong>
-  </p>
-  <button type="button" id="logoutButton" class="secondary">
-    Sign out
-  </button>
-</section>
-
+ <section class="card" id="business">
+  <h2>Business account</h2>
+  <p class="muted">Seller registration and business tools will be introduced in a later stage.</p>
+ </section>
 </div>
 
-<footer>
-  TSVAGACHECK © 2027 · Zimbabwe<br>
-  Discover. Check. Connect.
-</footer>
-
+<footer>TSVAGACHECK © 2027 · Zimbabwe<br>Discover. Check. Connect.</footer>
 </main>
 
 <nav id="bottomNav" class="hidden">
-  <a class="active" href="#home"><span>⌂</span>Home</a>
-  <a href="#categories"><span>▦</span>Categories</a>
-  <a href="#request"><span>＋</span>Request</a>
-  <a href="#myrequests"><span>▤</span>My requests</a>
-  <a href="#business"><span>♙</span>Business</a>
+ <a href="#home"><span>⌂</span>Home</a>
+ <a href="#categories"><span>▦</span>Categories</a>
+ <a href="#request"><span>＋</span>Request</a>
+ <a href="#myrequests"><span>▤</span>My Requests</a>
+ <a href="#business"><span>♙</span>Business</a>
 </nav>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  onAuthStateChanged,
-  signOut
-} from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ sendPasswordResetEmail,onAuthStateChanged,signOut,deleteUser
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  writeBatch,
-  collection,
-  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+ getFirestore,doc,getDoc,writeBatch,collection,addDoc,
+ query,where,onSnapshot,orderBy,updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCavM774a0gc_y6kHGEP88_woKPu3j4L-Q",
-  authDomain: "tsvagacheck-c57dd.firebaseapp.com",
-  projectId: "tsvagacheck-c57dd",
-  storageBucket: "tsvagacheck-c57dd.firebasestorage.app",
-  messagingSenderId: "1027163231595",
-  appId: "1:1027163231595:web:0f69b1149c99330b73682e"
+const firebaseConfig={
+ apiKey:"AIzaSyCavM774a0gc_y6kHGEP88_woKPu3j4L-Q",
+ authDomain:"tsvagacheck-c57dd.firebaseapp.com",
+ projectId:"tsvagacheck-c57dd",
+ storageBucket:"tsvagacheck-c57dd.firebasestorage.app",
+ messagingSenderId:"1027163231595",
+ appId:"1:1027163231595:web:0f69b1149c99330b73682e"
 };
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null,profile=null,stopRequests=null,stopNotifications=null;
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const authScreen = document.getElementById("authScreen");
-const customerApp = document.getElementById("customerApp");
-const bottomNav = document.getElementById("bottomNav");
-const authMessage = document.getElementById("authMessage");
-
-let currentUser = null;
-let currentProfile = null;
-
-function showMessage(text, color="#526259") {
-  authMessage.textContent = text;
-  authMessage.style.color = color;
+function authMsg(t,error=false){$("authMessage").textContent=t;$("authMessage").style.color=error?"#b42318":"#237653"}
+function requestMsg(t,error=false){$("requestMessage").textContent=t;$("requestMessage").style.color=error?"#b42318":"#237653"}
+function showAuth(mode){
+ $("registerForm").classList.toggle("hidden",mode!=="register");
+ $("loginForm").classList.toggle("hidden",mode!=="login");
+ authMsg("");
 }
+$("showLogin").onclick=()=>showAuth("login");
+$("showRegister").onclick=()=>showAuth("register");
 
-function showAuthTab(tab) {
-  const login = tab === "login";
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const username=$("regUsername").value.trim();
+ const usernameKey=username.toLowerCase();
+ const email=$("regEmail").value.trim();
+ const password=$("regPassword").value;
+ const phoneNumber=$("regPhone").value.trim();
+ if(password!==$("regConfirm").value){authMsg("Your passwords do not match.",true);return}
+ if(!/^[a-z0-9_]{3,20}$/.test(usernameKey)){authMsg("Use 3–20 letters, numbers or underscores for your username.",true);return}
+ const button=$("registerButton");button.disabled=true;button.textContent="Creating account...";
+ let credential=null;
+ try{
+  credential=await createUserWithEmailAndPassword(auth,email,password);
+  const nameRef=doc(db,"usernames",usernameKey);
+  const existing=await getDoc(nameRef);
+  if(existing.exists())throw new Error("That username is already taken. Please choose another.");
+  const batch=writeBatch(db);
+  batch.set(nameRef,{uid:credential.user.uid});
+  const profileData={username,usernameKey,email,createdAt:serverTimestamp()};
+  if(phoneNumber)profileData.phoneNumber=phoneNumber;
+  batch.set(doc(db,"users",credential.user.uid),profileData);
+  await batch.commit();
+  authMsg("Account created successfully.");
+ }catch(err){
+  if(credential?.user){
+   try{await deleteUser(credential.user)}catch(cleanupError){console.error("Account cleanup:",cleanupError)}
+  }
+  authMsg(err.message||"Could not create your account.",true);
+ }finally{button.disabled=false;button.textContent="Create account"}
+});
 
-  document.getElementById("loginForm").classList.toggle("hidden", !login);
-  document.getElementById("registerForm").classList.toggle("hidden", login);
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("loginButton");button.disabled=true;button.textContent="Signing in...";
+ try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}
+ catch(err){authMsg(err.message||"Sign in failed.",true)}
+ finally{button.disabled=false;button.textContent="Sign in"}
+});
+$("forgotButton").onclick=async()=>{
+ const email=$("loginEmail").value.trim();
+ if(!email){authMsg("Enter your email address first.",true);return}
+ try{await sendPasswordResetEmail(auth,email);authMsg("Password reset instructions have been sent if that email is registered.")}
+ catch(err){authMsg(err.message,true)}
+};
+$("signOutButton").onclick=()=>signOut(auth);
+$("bellButton").onclick=()=> $("notifications").scrollIntoView({behavior:"smooth"});
 
-  document.getElementById("loginTab").classList.toggle("selected", login);
-  document.getElementById("registerTab").classList.toggle("selected", !login);
-
-  document.getElementById("loginTab").classList.toggle("secondary", !login);
-  document.getElementById("registerTab").classList.toggle("secondary", login);
-
-  showMessage("");
+function formatStatus(s){
+ return ({pending:"Pending",checking:"Checking availability",found:"Option found",completed:"Completed",cancelled:"Cancelled"})[s]||"Being updated";
 }
-
-document.getElementById("loginTab").addEventListener("click", () => {
-  showAuthTab("login");
-});
-
-document.getElementById("registerTab").addEventListener("click", () => {
-  showAuthTab("register");
-});
-
-// CUSTOMER REGISTRATION
-document.getElementById("registerForm").addEventListener(
-  "submit", async function(event) {
-
-  event.preventDefault();
-
-  const username = document.getElementById("registerUsername").value.trim();
-  const usernameKey = username.toLowerCase();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-  const button = document.getElementById("registerButton");
-
-  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-    showMessage("Username must contain 3–20 letters, numbers or underscores.", "#b42318");
-    return;
+function renderRequests(snapshot){
+ const box=$("myRequestsList");box.replaceChildren();
+ if(snapshot.empty){box.textContent="You have not submitted any requests yet.";return}
+ snapshot.forEach(item=>{
+  const d=item.data(),card=document.createElement("div");card.className="request-card";
+  const title=document.createElement("h3");title.textContent=d.description||"Customer request";
+  const status=document.createElement("span");status.className="status";status.textContent=formatStatus(d.status);
+  const details=document.createElement("p");
+  details.textContent="Reference: "+item.id+" · Type: "+(d.requestType||"product")+" · Location: "+(d.location||"Not provided");
+  const supplier=document.createElement("p");supplier.textContent="Supplier: "+(d.supplierName||"Not yet confirmed");
+  const price=document.createElement("p");price.textContent="Confirmed price: "+(d.confirmedPrice||"Not yet available");
+  const availability=document.createElement("p");availability.textContent="Availability: "+(d.supplierAvailability||"Awaiting confirmation");
+  card.append(title,status,details,supplier,price,availability);box.appendChild(card);
+ });
+}
+function renderNotifications(snapshot){
+ const box=$("notificationList");box.replaceChildren();
+ let unread=0;
+ if(snapshot.empty){box.textContent="No notifications yet."}
+ snapshot.forEach(item=>{
+  const d=item.data();if(!d.read)unread++;
+  const card=document.createElement("div");card.className="notification"+(!d.read?" unread-note":"");
+  const title=document.createElement("strong");title.textContent=d.title||"TSVAGACHECK update";
+  const message=document.createElement("p");message.textContent=d.message||"You have a new update.";
+  const date=document.createElement("p");date.className="small";date.textContent=d.createdAt?.toDate?d.createdAt.toDate().toLocaleString():"Just received";
+  card.append(title,message,date);
+  if(!d.read){
+   const read=document.createElement("button");read.className="secondary";read.type="button";read.textContent="Mark as read";
+   read.onclick=async()=>{try{await updateDoc(doc(db,"users",currentUser.uid,"notifications",item.id),{read:true})}catch(err){alert("Could not mark as read: "+err.message)}};
+   card.appendChild(read);
   }
-
-  if (password !== confirmPassword) {
-    showMessage("Your passwords do not match.", "#b42318");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Creating account...";
-  showMessage("Please wait while we create your account...");
-
-  let credential = null;
-
-  try {
-    // Reserve the email/password account with Firebase Authentication.
-    credential = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    const uid = credential.user.uid;
-
-    const usernameRef = doc(db, "usernames", usernameKey);
-    const profileRef = doc(db, "users", uid);
-
-    // Check whether this username is already reserved.
-    const usernameSnapshot = await getDoc(usernameRef);
-
-    if (usernameSnapshot.exists()) {
-      await signOut(auth);
-      showMessage("That username is already taken. Please choose another.", "#b42318");
-      return;
-    }
-
-    // Create username reservation and private profile together.
-    const batch = writeBatch(db);
-
-    batch.set(usernameRef, {
-      uid: uid
-    });
-
-    batch.set(profileRef, {
-      username: username,
-      usernameKey: usernameKey,
-      email: email,
-      createdAt: serverTimestamp()
-    });
-
-    await batch.commit();
-
-    showMessage("Your account was created successfully!", "#18784f");
-
-    document.getElementById("registerForm").reset();
-
-  } catch (error) {
-    console.error("Registration error:", error);
-
-    if (credential) {
-      try {
-        await signOut(auth);
-      } catch (signOutError) {
-        console.error(signOutError);
-      }
-    }
-
-    const messages = {
-      "auth/email-already-in-use": "This email already has an account. Please sign in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Please choose a stronger password.",
-      "permission-denied": "Account setup was blocked by Firestore security rules. Please contact support."
-    };
-
-    showMessage(
-      messages[error.code] ||
-      "We could not create your account. Please try again. " +
-      (error.code || ""),
-      "#b42318"
-    );
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create my account";
-  }
-});
-
-// CUSTOMER LOGIN
-document.getElementById("loginForm").addEventListener(
-  "submit", async function(event) {
-
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const button = document.getElementById("loginButton");
-
-  button.disabled = true;
-  button.textContent = "Signing in...";
-  showMessage("Checking your account...");
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    showMessage("Sign-in successful.", "#18784f");
-
-  } catch (error) {
-    console.error("Login error:", error);
-
-    const messages = {
-      "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/user-not-found": "Account not found.",
-      "auth/wrong-password": "Email or password is incorrect.",
-      "auth/too-many-requests": "Too many attempts. Please try again later."
-    };
-
-    showMessage(
-      messages[error.code] || "Unable to sign in. Please try again.",
-      "#b42318"
-    );
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Sign in";
-  }
-});
-
-// PASSWORD RECOVERY
-document.getElementById("forgotButton").addEventListener(
-  "click", async function() {
-
-  const email = document.getElementById("loginEmail").value.trim();
-
-  if (!email) {
-    showMessage("Enter your email address first.", "#b42318");
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showMessage(
-      "If an account exists for that email, a password reset message will be sent.",
-      "#18784f"
-    );
-  } catch (error) {
-    console.error("Password reset error:", error);
-    showMessage(
-      "We could not send a reset email. Please check the address and try again.",
-      "#b42318"
-    );
-  }
-});
-
-// AUTHENTICATION STATE
-onAuthStateChanged(auth, async function(user) {
-
-  currentUser = user;
-  currentProfile = null;
-
-  if (!user) {
-    authScreen.classList.remove("hidden");
-    customerApp.classList.add("hidden");
-    bottomNav.classList.add("hidden");
-    return;
-  }
-
-  try {
-    const profileRef = doc(db, "users", user.uid);
-    const profileSnapshot = await getDoc(profileRef);
-
-    if (!profileSnapshot.exists()) {
-      await signOut(auth);
-      showAuthTab("login");
-      showMessage("Your customer profile could not be found. Please contact support.", "#b42318");
-      return;
-    }
-
-    currentProfile = profileSnapshot.data();
-
-    authScreen.classList.add("hidden");
-    customerApp.classList.remove("hidden");
-    bottomNav.classList.remove("hidden");
-
-    document.getElementById("customerUsername").textContent =
-      currentProfile.username;
-
-    document.getElementById("accountEmail").textContent =
-      user.email || "";
-
-  } catch (error) {
-    console.error("Profile loading error:", error);
-    showMessage("We could not load your profile. Please try again.", "#b42318");
-  }
-});
-
-// LOGOUT
-document.getElementById("logoutButton").addEventListener(
-  "click", async function() {
-    await signOut(auth);
-  }
-);
-
-// SEARCH
-function searchRequest() {
-  const query = document.getElementById("quickSearch").value.trim();
-
-  if (!query) {
-    document.getElementById("message").textContent =
-      "Enter a product or service to search for.";
-    return;
-  }
-
-  document.getElementById("description").value = query;
-  document.getElementById("type").value = "product";
-
-  document.getElementById("request").scrollIntoView({
-    behavior: "smooth"
+  box.appendChild(card);
+ });
+ $("unread").textContent=unread;
+ $("unread").classList.toggle("hidden",unread===0);
+}
+function stopListeners(){
+ if(stopRequests){stopRequests();stopRequests=null}
+ if(stopNotifications){stopNotifications();stopNotifications=null}
+}
+onAuthStateChanged(auth,async user=>{
+ stopListeners();currentUser=user;
+ $("authScreen").classList.toggle("hidden",!!user);
+ $("appScreen").classList.toggle("hidden",!user);
+ $("bottomNav").classList.toggle("hidden",!user);
+ if(!user)return;
+ try{
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+  if(!profileSnap.exists())throw new Error("Your customer profile could not be found. Please contact support.");
+  profile=profileSnap.data();
+  $("welcomeName").textContent=profile.username||"Customer";
+  $("customerName").value=profile.username||"";
+  stopRequests=onSnapshot(query(collection(db,"requests"),where("customerUid","==",user.uid),orderBy("createdAt","desc")),renderRequests,err=>{
+   $("myRequestsList").textContent="Could not load requests: "+err.message;
   });
-}
-
-document.getElementById("searchButton").addEventListener(
-  "click", searchRequest
-);
-
-document.getElementById("quickSearch").addEventListener(
-  "keydown", function(event) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      searchRequest();
-    }
-  }
-);
-
-// CATEGORY SELECTION
-document.querySelectorAll(".category").forEach(function(item) {
-  item.addEventListener("click", function() {
-    const category = item.dataset.category;
-
-    document.getElementById("type").value =
-      category === "Services" ? "service" : "product";
-
-    document.getElementById("description").value = category + ": ";
-
-    document.getElementById("request").scrollIntoView({
-      behavior: "smooth"
-    });
+  stopNotifications=onSnapshot(query(collection(db,"users",user.uid,"notifications"),orderBy("createdAt","desc")),renderNotifications,err=>{
+   $("notificationList").textContent="Could not load notifications: "+err.message;
   });
+ }catch(err){alert(err.message)}
 });
 
-// CUSTOMER REQUEST SUBMISSION
-document.getElementById("requestForm").addEventListener(
-  "submit", async function(event) {
+function setCategory(category){
+ $("requestType").value=category==="Services"?"service":"product";
+ $("description").value=category+": ";
+ $("request").scrollIntoView({behavior:"smooth"});
+ $("description").focus();
+}
+document.querySelectorAll(".category").forEach(el=>el.onclick=()=>setCategory(el.dataset.category));
+function search(){
+ const q=$("quickSearch").value.trim();
+ if(!q){requestMsg("Enter a product or service to search for.",true);return}
+ $("requestType").value="product";$("description").value=q;
+ $("request").scrollIntoView({behavior:"smooth"});
+}
+$("searchButton").onclick=search;
+$("quickSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();search()}});
 
-  event.preventDefault();
-
-  if (!auth.currentUser || !currentProfile) {
-    document.getElementById("message").textContent =
-      "Please sign in before submitting a request.";
-    return;
-  }
-
-  const button = document.getElementById("submitButton");
-  const message = document.getElementById("message");
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.textContent = "Sending your request...";
-
-  const requestData = {
-    customerUid: auth.currentUser.uid,
-    customerName: document.getElementById("customerName").value.trim(),
-    description: document.getElementById("description").value.trim(),
-    location: document.getElementById("location").value.trim(),
-    requestType: document.getElementById("type").value,
-    status: "pending",
-    createdAt: serverTimestamp()
+$("requestForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser||!profile){requestMsg("Please sign in first.",true);return}
+ const button=$("submitButton");button.disabled=true;button.textContent="Submitting...";
+ requestMsg("Sending your request...");
+ try{
+  const data={
+   customerUid:currentUser.uid,
+   customerName:$("customerName").value.trim(),
+   description:$("description").value.trim(),
+   location:$("location").value.trim(),
+   requestType:$("requestType").value,
+   status:"pending",
+   createdAt:serverTimestamp()
   };
-
-  try {
-    const requestRef = doc(collection(db, "requests"));
-
-    const batch = writeBatch(db);
-    batch.set(requestRef, requestData);
-
-    await batch.commit();
-
-    message.style.color = "#18784f";
-    message.textContent =
-      "Your request was successfully received! Reference: " +
-      requestRef.id;
-
-    document.getElementById("requestForm").reset();
-    document.getElementById("location").value = "Chegutu";
-
-  } catch (error) {
-    console.error("Request error:", error);
-
-    message.style.color = "#b42318";
-    message.textContent =
-      "We could not submit your request. Please try again. " +
-      (error.code || "");
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit request";
-  }
+  if(profile.phoneNumber)data.phoneNumber=profile.phoneNumber;
+  const ref=await addDoc(collection(db,"requests"),data);
+  requestMsg("Your request has been received. Reference: "+ref.id);
+  $("description").value="";
+  $("location").value="Chegutu";
+  $("myrequests").scrollIntoView({behavior:"smooth"});
+ }catch(err){requestMsg("Could not submit your request: "+err.message,true)}
+ finally{button.disabled=false;button.textContent="Submit request"}
 });
-
-// NOTIFICATIONS — connected in the next development stage.
-document.getElementById("bellButton").addEventListener(
-  "click", function() {
-    if (!auth.currentUser) {
-      showMessage("Please sign in to view your notifications.");
-      return;
-    }
-
-    document.getElementById("message").textContent =
-      "Your notification centre is being connected. It will appear here soon.";
-    document.getElementById("request").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
-);
-
 </script>
 </body>
 </html>
