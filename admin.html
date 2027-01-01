@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,8 @@ button:disabled{opacity:.5;cursor:wait}
 .tag{display:inline-block;background:#e4eee8;padding:6px 10px;border-radius:20px;font-size:12px}
 .error{color:#b42318}
 .success{color:#147442}
+.request label{display:block;font-size:13px;font-weight:bold;margin-top:12px}
+.reference{background:#edf5ef;padding:10px;border-radius:9px;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:550px){.fields{grid-template-columns:1fr}}
 </style>
 </head>
@@ -83,8 +86,10 @@ import {
 getFirestore,
 collection,
 onSnapshot,
-updateDoc,
-doc
+doc,
+writeBatch,
+serverTimestamp,
+updateDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -108,7 +113,6 @@ const requestsList = document.getElementById("requestsList");
 const requestCount = document.getElementById("requestCount");
 
 let stopListening = null;
-let refreshRequested = false;
 
 function showMessage(message,type="muted"){
 dashboardMessage.textContent=message;
@@ -163,6 +167,27 @@ parent.appendChild(element);
 return element;
 }
 
+function createInput(placeholder,value=""){
+const element=document.createElement("input");
+element.placeholder=placeholder;
+element.value=value;
+return element;
+}
+
+function createSelect(options,currentValue){
+const element=document.createElement("select");
+
+options.forEach(([value,label])=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=label;
+element.appendChild(option);
+});
+
+element.value=currentValue;
+return element;
+}
+
 function listenForRequests(){
 
 showMessage("Connecting to requests...");
@@ -202,45 +227,45 @@ addText(card,"p","Customer: "+(data.customerName||"Not provided"));
 addText(card,"p","Location: "+(data.location||"Not provided"));
 addText(card,"p","Type: "+(data.requestType||"Not specified"));
 
-const supplier=document.createElement("input");
-supplier.placeholder="Supplier name";
-supplier.value=data.supplierName||"";
+const reference=document.createElement("p");
+reference.className="reference";
+reference.textContent="Request reference: "+item.id;
+card.appendChild(reference);
 
-const price=document.createElement("input");
-price.placeholder="Confirmed price";
-price.value=data.confirmedPrice||"";
+if(data.trackingCode){
+const tracking=document.createElement("p");
+tracking.className="reference";
+tracking.textContent="Customer tracking code: "+data.trackingCode;
+card.appendChild(tracking);
+}
 
-const availability=document.createElement("select");
+const supplier=createInput(
+"Supplier name",
+data.supplierName||""
+);
 
-[
+const price=createInput(
+"Confirmed price",
+data.confirmedPrice||""
+);
+
+const availability=createSelect([
 ["not_checked","Not checked"],
 ["available","Available"],
 ["unavailable","Unavailable"]
-].forEach(([value,label])=>{
-const option=document.createElement("option");
-option.value=value;
-option.textContent=label;
-availability.appendChild(option);
-});
-
-availability.value=data.supplierAvailability||"not_checked";
+],data.supplierAvailability||"not_checked");
 
 const notes=document.createElement("textarea");
-notes.placeholder="Supplier notes or customer update";
+notes.placeholder="Private supplier notes or internal updates";
 notes.value=data.supplierNotes||"";
 
-const status=document.createElement("select");
-
-[
-"pending","checking","found","completed","cancelled"
-].forEach(value=>{
-const option=document.createElement("option");
-option.value=value;
-option.textContent=value.charAt(0).toUpperCase()+value.slice(1);
-status.appendChild(option);
-});
-
-status.value=data.status||"pending";
+const status=createSelect([
+["pending","Pending"],
+["checking","Checking"],
+["found","Found"],
+["completed","Completed"],
+["cancelled","Cancelled"]
+],data.status||"pending");
 
 addText(card,"label","Supplier");
 card.appendChild(supplier);
@@ -251,7 +276,7 @@ card.appendChild(price);
 addText(card,"label","Availability");
 card.appendChild(availability);
 
-addText(card,"label","Supplier notes");
+addText(card,"label","Private supplier notes");
 card.appendChild(notes);
 
 addText(card,"label","Request status");
@@ -269,7 +294,7 @@ if(saving)return;
 saving=true;
 save.disabled=true;
 save.textContent="Saving...";
-showMessage("Sending update to Firebase...");
+showMessage("Saving request and tracking information...");
 
 let completed=false;
 
@@ -285,26 +310,59 @@ showMessage(
 
 try{
 
-await updateDoc(doc(db,"requests",item.id),{
-
+const updatedData={
 supplierName:supplier.value.trim(),
 confirmedPrice:price.value.trim(),
 supplierAvailability:availability.value,
 supplierNotes:notes.value.trim(),
 status:status.value
+};
 
+const requestRef=doc(db,"requests",item.id);
+
+if(data.trackingCode){
+
+const trackingRef=doc(
+db,
+"publicTracking",
+data.trackingCode
+);
+
+const batch=writeBatch(db);
+
+// Update the private request.
+batch.update(requestRef,updatedData);
+
+// Update only customer-safe tracking information.
+batch.update(trackingRef,{
+supplierName:updatedData.supplierName,
+confirmedPrice:updatedData.confirmedPrice,
+supplierAvailability:updatedData.supplierAvailability,
+status:updatedData.status,
+updatedAt:serverTimestamp()
 });
+
+await batch.commit();
+
+}else{
+
+// Older requests without tracking codes remain editable.
+await updateDoc(requestRef,updatedData);
+
+}
 
 completed=true;
 
 showMessage(
-"Request updated successfully.",
+"Request and customer tracking updated successfully.",
 "success"
 );
 
 }catch(error){
 
 completed=true;
+
+console.error("Admin update error:",error);
 
 showMessage(
 "Update failed: "+error.message,
