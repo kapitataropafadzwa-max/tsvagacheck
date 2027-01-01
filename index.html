@@ -29,8 +29,8 @@ header {
   color:white;
   padding:18px 20px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
 }
 .brand {
   font-size:23px;
@@ -44,27 +44,84 @@ header {
   margin-top:5px;
 }
 .bell {
-  width:42px;height:42px;
+  width:42px;
+  height:42px;
   border:1px solid #476257;
   border-radius:50%;
-  display:grid;
-  place-items:center;
+  background:transparent;
+  color:white;
   font-size:20px;
 }
 main {
-  width:100%;
   max-width:760px;
   margin:auto;
   padding:20px 16px 105px;
 }
-.welcome h1 {
-  font-size:27px;
-  margin:8px 0;
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin:17px 0;
 }
+h1 {font-size:27px}
+h2,h3 {margin-top:0}
 .muted {
   color:var(--muted);
-  line-height:1.6;
   font-size:14px;
+  line-height:1.6;
+}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:15px 0 7px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #dce3de;
+  border-radius:10px;
+  padding:14px;
+  font-size:15px;
+  background:white;
+  font-family:inherit;
+}
+button {
+  border:0;
+  background:var(--dark);
+  color:white;
+  border-radius:10px;
+  padding:14px 16px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+button:disabled {opacity:.6}
+.primary {
+  width:100%;
+  background:var(--green);
+  margin-top:18px;
+}
+.secondary {
+  background:#e4eee8;
+  color:var(--dark);
+}
+.auth-tabs {
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+}
+.auth-tabs button {
+  flex:1;
+}
+.auth-tabs .selected {
+  background:var(--green);
+}
+.hidden {display:none!important}
+#authMessage,#message {
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 .steps {
   display:grid;
@@ -85,53 +142,16 @@ main {
   margin-bottom:5px;
   font-size:17px;
 }
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px;
-  margin:17px 0;
-}
-.card h2,.card h3 {margin-top:0}
 .section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
   margin:25px 0 13px;
 }
-.section-heading h2 {
-  font-size:18px;
-  margin:0;
-}
+.section-heading h2 {font-size:18px}
 .search {
   display:flex;
   gap:8px;
 }
-input,select,textarea {
-  width:100%;
-  border:1px solid #dce3de;
-  border-radius:10px;
-  padding:14px;
-  font-size:15px;
-  background:white;
-  font-family:inherit;
-}
 .search input {min-width:0}
-button {
-  border:0;
-  background:var(--dark);
-  color:white;
-  border-radius:10px;
-  padding:13px 16px;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-}
 .search button {background:var(--green)}
-button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
 .categories {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -145,88 +165,24 @@ button:disabled {
   text-align:center;
   cursor:pointer;
 }
-.category:active {background:#e4eee8}
 .category .emoji {
   display:block;
   font-size:25px;
   margin-bottom:8px;
 }
 .category strong {font-size:12px}
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:14px 0 7px;
-}
-textarea {min-height:105px;resize:vertical}
+textarea {min-height:105px}
 .submit {
   width:100%;
   background:var(--green);
   margin-top:17px;
-  padding:16px;
-}
-#message,#trackingMessage {
-  font-size:14px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
 }
 .status-card {
   background:#edf5ef;
   border-radius:12px;
   padding:14px;
-  margin-top:12px;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-.example-label {
-  display:inline-block;
-  background:#edf1ed;
-  padding:6px 9px;
-  border-radius:20px;
-  color:#526259;
-  font-size:11px;
-  font-weight:bold;
-}
-.tracking-form {
-  display:flex;
-  gap:8px;
-  margin-top:14px;
-}
-.tracking-form input {min-width:0}
-.tracking-form button {background:var(--green)}
-.tracking-result {
-  display:none;
-  background:#edf5ef;
-  border:1px solid #d7e9dc;
-  border-radius:12px;
-  padding:15px;
-  margin-top:14px;
-  overflow-wrap:anywhere;
-}
-.tracking-result h4 {margin:0 0 10px}
-.tracking-result p {
   font-size:13px;
   line-height:1.6;
-  margin:6px 0;
-}
-.history-item {
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:12px;
-  margin-top:10px;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-.history-item button {
-  margin-top:9px;
-  background:var(--green);
-  padding:9px 12px;
-}
-.small-note {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
 }
 nav {
   position:fixed;
@@ -262,10 +218,6 @@ footer {
 @media(min-width:600px) {
   .categories {grid-template-columns:repeat(4,1fr)}
 }
-@media(max-width:420px) {
-  .tracking-form {flex-direction:column}
-  .tracking-form button {width:100%}
-}
 </style>
 </head>
 
@@ -276,14 +228,100 @@ footer {
     <div class="brand">TSVAGA<span>CHECK</span></div>
     <div class="tagline">CHECK FIRST. BUY WITH CONFIDENCE.</div>
   </div>
-  <div class="bell" aria-label="Notifications">♧</div>
+  <button class="bell" id="bellButton" aria-label="Notifications">♧</button>
 </header>
 
 <main>
 
+<!-- AUTHENTICATION -->
+
+<section id="authScreen" class="card">
+  <h1>Welcome to TSVAGACHECK 👋</h1>
+  <p class="muted">
+    Discover products and services. Check availability.
+    Connect with confidence.
+  </p>
+
+  <div class="auth-tabs">
+    <button type="button" id="loginTab" class="selected">Sign in</button>
+    <button type="button" id="registerTab" class="secondary">Create account</button>
+  </div>
+
+  <form id="loginForm">
+    <label for="loginEmail">Email address</label>
+    <input id="loginEmail" type="email" autocomplete="email" required>
+
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password"
+      autocomplete="current-password" required>
+
+    <button class="primary" type="submit" id="loginButton">
+      Sign in
+    </button>
+
+    <p style="text-align:center">
+      <button type="button" class="secondary" id="forgotButton">
+        Forgot password?
+      </button>
+    </p>
+  </form>
+
+  <form id="registerForm" class="hidden">
+    <label for="registerUsername">Choose your username</label>
+    <input id="registerUsername"
+      type="text"
+      minlength="3"
+      maxlength="20"
+      pattern="[A-Za-z0-9_]+"
+      autocomplete="username"
+      placeholder="Example: tinashe_01"
+      required>
+
+    <p class="muted">
+      Use 3–20 characters: letters, numbers and underscores.
+    </p>
+
+    <label for="registerEmail">Email address</label>
+    <input id="registerEmail"
+      type="email"
+      autocomplete="email"
+      placeholder="Enter your email"
+      required>
+
+    <label for="registerPassword">Create password</label>
+    <input id="registerPassword"
+      type="password"
+      minlength="8"
+      autocomplete="new-password"
+      placeholder="At least 8 characters"
+      required>
+
+    <label for="confirmPassword">Confirm password</label>
+    <input id="confirmPassword"
+      type="password"
+      minlength="8"
+      autocomplete="new-password"
+      required>
+
+    <p class="small-note muted">
+      Your registration email will also be used for password recovery.
+    </p>
+
+    <button class="primary" type="submit" id="registerButton">
+      Create my account
+    </button>
+  </form>
+
+  <p id="authMessage" role="status" aria-live="polite"></p>
+</section>
+
+<!-- CUSTOMER HOMEPAGE -->
+
+<div id="customerApp" class="hidden">
+
 <section class="welcome" id="home">
   <p class="muted">YOUR LOCAL DISCOVERY PLATFORM</p>
-  <h1>Welcome to TSVAGACHECK 👋</h1>
+  <h1>Welcome back, <span id="customerUsername"></span> 👋</h1>
   <p class="muted">
     Discover products and services. Check availability.
     Connect directly with sellers and service providers.
@@ -302,8 +340,7 @@ footer {
   </div>
   <div class="search">
     <input id="quickSearch"
-      placeholder="Search products or services..."
-      aria-label="Search products or services">
+      placeholder="Search products or services...">
     <button type="button" id="searchButton">Search</button>
   </div>
 </section>
@@ -349,8 +386,7 @@ footer {
 
   <form id="requestForm">
     <label for="customerName">Your name</label>
-    <input id="customerName" maxlength="100"
-      placeholder="Enter your name" required>
+    <input id="customerName" maxlength="100" required>
 
     <label for="type">What do you need?</label>
     <select id="type" required>
@@ -364,10 +400,9 @@ footer {
       required></textarea>
 
     <label for="location">Your location</label>
-    <input id="location" maxlength="100"
-      value="Chegutu" required>
+    <input id="location" maxlength="100" value="Chegutu" required>
 
-    <button class="submit" id="submitButton" type="submit">
+    <button class="submit" type="submit" id="submitButton">
       Submit request
     </button>
 
@@ -391,44 +426,8 @@ footer {
 <section class="card" id="myrequests">
   <h3>My requests</h3>
   <p class="muted">
-    Enter your tracking code to check the latest progress of your request.
-  </p>
-
-  <form id="trackingForm">
-    <label for="trackingInput">Your tracking code</label>
-    <div class="tracking-form">
-      <input id="trackingInput"
-        placeholder="Enter your tracking code"
-        autocomplete="off"
-        required>
-      <button type="submit" id="trackingButton">Track request</button>
-    </div>
-  </form>
-
-  <p id="trackingMessage" role="status" aria-live="polite"></p>
-
-  <div id="trackingResult" class="tracking-result">
-    <h4>Request tracking information</h4>
-    <p><strong>Reference:</strong> <span id="trackReference"></span></p>
-    <p><strong>Status:</strong> <span id="trackStatus"></span></p>
-    <p><strong>Supplier:</strong> <span id="trackSupplier">Not yet confirmed</span></p>
-    <p><strong>Confirmed price:</strong> <span id="trackPrice">Not yet available</span></p>
-    <p><strong>Availability:</strong> <span id="trackAvailability">Awaiting supplier confirmation</span></p>
-    <p class="small-note">
-      Information shown here is based on the latest update recorded by TSVAGACHECK.
-    </p>
-  </div>
-
-  <div style="margin-top:22px">
-    <h4>Saved requests on this device</h4>
-    <div id="requestHistory">
-      <p class="small-note">Your saved requests will appear here after submission.</p>
-    </div>
-  </div>
-
-  <p class="small-note">
-    Keep your tracking code private. Anyone with this code may be able
-    to view the limited tracking information for that request.
+    Your requests will be linked to your customer account.
+    Request history and progress will be connected in the next stage.
   </p>
 </section>
 
@@ -441,6 +440,18 @@ footer {
   </p>
 </section>
 
+<section class="card">
+  <h3>My account</h3>
+  <p class="muted">
+    Signed in as <strong id="accountEmail"></strong>
+  </p>
+  <button type="button" id="logoutButton" class="secondary">
+    Sign out
+  </button>
+</section>
+
+</div>
+
 <footer>
   TSVAGACHECK © 2027 · Zimbabwe<br>
   Discover. Check. Connect.
@@ -448,7 +459,7 @@ footer {
 
 </main>
 
-<nav>
+<nav id="bottomNav" class="hidden">
   <a class="active" href="#home"><span>⌂</span>Home</a>
   <a href="#categories"><span>▦</span>Categories</a>
   <a href="#request"><span>＋</span>Request</a>
@@ -462,11 +473,21 @@ import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
   getFirestore,
-  collection,
   doc,
   getDoc,
   writeBatch,
+  collection,
   serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -481,46 +502,266 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
 
-const form = document.getElementById("requestForm");
-const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
+const authScreen = document.getElementById("authScreen");
+const customerApp = document.getElementById("customerApp");
+const bottomNav = document.getElementById("bottomNav");
+const authMessage = document.getElementById("authMessage");
 
-const trackingForm = document.getElementById("trackingForm");
-const trackingInput = document.getElementById("trackingInput");
-const trackingButton = document.getElementById("trackingButton");
-const trackingMessage = document.getElementById("trackingMessage");
-const trackingResult = document.getElementById("trackingResult");
+let currentUser = null;
+let currentProfile = null;
 
-const HISTORY_KEY = "tsvagacheck_request_history";
-
-function setRequestDetails(category) {
-  document.getElementById("type").value =
-    category === "Services" ? "service" : "product";
-
-  document.getElementById("description").value =
-    category + ": ";
-
-  document.getElementById("request").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  document.getElementById("description").focus();
+function showMessage(text, color="#526259") {
+  authMessage.textContent = text;
+  authMessage.style.color = color;
 }
 
-document.querySelectorAll(".category").forEach(function(item) {
-  item.addEventListener("click", function() {
-    setRequestDetails(item.dataset.category);
-  });
+function showAuthTab(tab) {
+  const login = tab === "login";
+
+  document.getElementById("loginForm").classList.toggle("hidden", !login);
+  document.getElementById("registerForm").classList.toggle("hidden", login);
+
+  document.getElementById("loginTab").classList.toggle("selected", login);
+  document.getElementById("registerTab").classList.toggle("selected", !login);
+
+  document.getElementById("loginTab").classList.toggle("secondary", !login);
+  document.getElementById("registerTab").classList.toggle("secondary", login);
+
+  showMessage("");
+}
+
+document.getElementById("loginTab").addEventListener("click", () => {
+  showAuthTab("login");
 });
 
+document.getElementById("registerTab").addEventListener("click", () => {
+  showAuthTab("register");
+});
+
+// CUSTOMER REGISTRATION
+document.getElementById("registerForm").addEventListener(
+  "submit", async function(event) {
+
+  event.preventDefault();
+
+  const username = document.getElementById("registerUsername").value.trim();
+  const usernameKey = username.toLowerCase();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const button = document.getElementById("registerButton");
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    showMessage("Username must contain 3–20 letters, numbers or underscores.", "#b42318");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Your passwords do not match.", "#b42318");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+  showMessage("Please wait while we create your account...");
+
+  let credential = null;
+
+  try {
+    // Reserve the email/password account with Firebase Authentication.
+    credential = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const uid = credential.user.uid;
+
+    const usernameRef = doc(db, "usernames", usernameKey);
+    const profileRef = doc(db, "users", uid);
+
+    // Check whether this username is already reserved.
+    const usernameSnapshot = await getDoc(usernameRef);
+
+    if (usernameSnapshot.exists()) {
+      await signOut(auth);
+      showMessage("That username is already taken. Please choose another.", "#b42318");
+      return;
+    }
+
+    // Create username reservation and private profile together.
+    const batch = writeBatch(db);
+
+    batch.set(usernameRef, {
+      uid: uid
+    });
+
+    batch.set(profileRef, {
+      username: username,
+      usernameKey: usernameKey,
+      email: email,
+      createdAt: serverTimestamp()
+    });
+
+    await batch.commit();
+
+    showMessage("Your account was created successfully!", "#18784f");
+
+    document.getElementById("registerForm").reset();
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    if (credential) {
+      try {
+        await signOut(auth);
+      } catch (signOutError) {
+        console.error(signOutError);
+      }
+    }
+
+    const messages = {
+      "auth/email-already-in-use": "This email already has an account. Please sign in.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "permission-denied": "Account setup was blocked by Firestore security rules. Please contact support."
+    };
+
+    showMessage(
+      messages[error.code] ||
+      "We could not create your account. Please try again. " +
+      (error.code || ""),
+      "#b42318"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create my account";
+  }
+});
+
+// CUSTOMER LOGIN
+document.getElementById("loginForm").addEventListener(
+  "submit", async function(event) {
+
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const button = document.getElementById("loginButton");
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  showMessage("Checking your account...");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Sign-in successful.", "#18784f");
+
+  } catch (error) {
+    console.error("Login error:", error);
+
+    const messages = {
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/user-not-found": "Account not found.",
+      "auth/wrong-password": "Email or password is incorrect.",
+      "auth/too-many-requests": "Too many attempts. Please try again later."
+    };
+
+    showMessage(
+      messages[error.code] || "Unable to sign in. Please try again.",
+      "#b42318"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+});
+
+// PASSWORD RECOVERY
+document.getElementById("forgotButton").addEventListener(
+  "click", async function() {
+
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.", "#b42318");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage(
+      "If an account exists for that email, a password reset message will be sent.",
+      "#18784f"
+    );
+  } catch (error) {
+    console.error("Password reset error:", error);
+    showMessage(
+      "We could not send a reset email. Please check the address and try again.",
+      "#b42318"
+    );
+  }
+});
+
+// AUTHENTICATION STATE
+onAuthStateChanged(auth, async function(user) {
+
+  currentUser = user;
+  currentProfile = null;
+
+  if (!user) {
+    authScreen.classList.remove("hidden");
+    customerApp.classList.add("hidden");
+    bottomNav.classList.add("hidden");
+    return;
+  }
+
+  try {
+    const profileRef = doc(db, "users", user.uid);
+    const profileSnapshot = await getDoc(profileRef);
+
+    if (!profileSnapshot.exists()) {
+      await signOut(auth);
+      showAuthTab("login");
+      showMessage("Your customer profile could not be found. Please contact support.", "#b42318");
+      return;
+    }
+
+    currentProfile = profileSnapshot.data();
+
+    authScreen.classList.add("hidden");
+    customerApp.classList.remove("hidden");
+    bottomNav.classList.remove("hidden");
+
+    document.getElementById("customerUsername").textContent =
+      currentProfile.username;
+
+    document.getElementById("accountEmail").textContent =
+      user.email || "";
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+    showMessage("We could not load your profile. Please try again.", "#b42318");
+  }
+});
+
+// LOGOUT
+document.getElementById("logoutButton").addEventListener(
+  "click", async function() {
+    await signOut(auth);
+  }
+);
+
+// SEARCH
 function searchRequest() {
   const query = document.getElementById("quickSearch").value.trim();
 
   if (!query) {
-    message.textContent = "Enter a product or service to search for.";
-    message.style.color = "#a15b13";
+    document.getElementById("message").textContent =
+      "Enter a product or service to search for.";
     return;
   }
 
@@ -545,260 +786,98 @@ document.getElementById("quickSearch").addEventListener(
   }
 );
 
-// Generate a high-entropy tracking code.
-function generateTrackingCode() {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
+// CATEGORY SELECTION
+document.querySelectorAll(".category").forEach(function(item) {
+  item.addEventListener("click", function() {
+    const category = item.dataset.category;
 
-  return Array.from(bytes)
-    .map(function(byte) {
-      return byte.toString(16).padStart(2, "0");
-    })
-    .join("");
-}
+    document.getElementById("type").value =
+      category === "Services" ? "service" : "product";
 
-// Save tracking details on this device.
-function saveRequestLocally(item) {
-  let history = [];
+    document.getElementById("description").value = category + ": ";
 
-  try {
-    history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    if (!Array.isArray(history)) history = [];
-  } catch (error) {
-    history = [];
-  }
-
-  history = history.filter(function(entry) {
-    return entry.trackingCode !== item.trackingCode;
-  });
-
-  history.unshift(item);
-  history = history.slice(0, 20);
-
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-  displayRequestHistory();
-}
-
-function getRequestHistory() {
-  try {
-    const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    return Array.isArray(history) ? history : [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function displayRequestHistory() {
-  const container = document.getElementById("requestHistory");
-  const history = getRequestHistory();
-
-  container.replaceChildren();
-
-  if (history.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "small-note";
-    empty.textContent = "No saved requests on this device yet.";
-    container.appendChild(empty);
-    return;
-  }
-
-  history.forEach(function(item) {
-    const card = document.createElement("div");
-    card.className = "history-item";
-
-    const reference = document.createElement("p");
-    reference.textContent = "Reference: " + item.requestId;
-
-    const code = document.createElement("p");
-    code.textContent = "Tracking code: " + item.trackingCode;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Check status";
-
-    button.addEventListener("click", function() {
-      trackingInput.value = item.trackingCode;
-      trackRequest(item.trackingCode);
-      document.getElementById("myrequests").scrollIntoView({
-        behavior: "smooth"
-      });
+    document.getElementById("request").scrollIntoView({
+      behavior: "smooth"
     });
-
-    card.append(reference, code, button);
-    container.appendChild(card);
   });
-}
-
-// Display only information approved for public tracking.
-function displayTrackingData(data) {
-  document.getElementById("trackReference").textContent =
-    data.requestId || "Not available";
-
-  document.getElementById("trackStatus").textContent =
-    formatStatus(data.status);
-
-  document.getElementById("trackSupplier").textContent =
-    data.supplierName || "Not yet confirmed";
-
-  document.getElementById("trackPrice").textContent =
-    data.confirmedPrice || "Not yet available";
-
-  document.getElementById("trackAvailability").textContent =
-    data.supplierAvailability || "Awaiting supplier confirmation";
-
-  trackingResult.style.display = "block";
-}
-
-function formatStatus(status) {
-  const labels = {
-    pending: "Pending",
-    checking: "Checking availability",
-    found: "Option found",
-    completed: "Completed",
-    cancelled: "Cancelled"
-  };
-
-  return labels[status] || "Status being updated";
-}
-
-// Look up one tracking document by its secret code.
-async function trackRequest(code) {
-  const cleanCode = String(code || "").trim();
-
-  trackingResult.style.display = "none";
-  trackingMessage.style.color = "#526259";
-
-  if (!/^[a-f0-9]{48}$/i.test(cleanCode)) {
-    trackingMessage.textContent =
-      "Please enter a valid 48-character tracking code.";
-    trackingMessage.style.color = "#b42318";
-    return;
-  }
-
-  trackingButton.disabled = true;
-  trackingButton.textContent = "Checking...";
-
-  trackingMessage.textContent = "Checking your request...";
-
-  try {
-    const trackingRef = doc(db, "publicTracking", cleanCode);
-    const snapshot = await getDoc(trackingRef);
-
-    if (!snapshot.exists()) {
-      trackingMessage.textContent =
-        "We could not find this tracking code. Please check it and try again.";
-      trackingMessage.style.color = "#b42318";
-      return;
-    }
-
-    const data = snapshot.data();
-
-    displayTrackingData(data);
-
-    trackingMessage.textContent = "Your request information was found.";
-    trackingMessage.style.color = "#18784f";
-
-  } catch (error) {
-    console.error("Tracking lookup error:", error);
-
-    trackingMessage.textContent =
-      "Unable to check your request right now. Please try again.";
-    trackingMessage.style.color = "#b42318";
-
-  } finally {
-    trackingButton.disabled = false;
-    trackingButton.textContent = "Track request";
-  }
-}
-
-trackingForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  await trackRequest(trackingInput.value);
 });
 
-// Submit the private request and public tracking document together.
-form.addEventListener("submit", async function(event) {
+// CUSTOMER REQUEST SUBMISSION
+document.getElementById("requestForm").addEventListener(
+  "submit", async function(event) {
+
   event.preventDefault();
 
-  message.textContent = "Sending your request to TSVAGACHECK...";
-  message.style.color = "#526259";
+  if (!auth.currentUser || !currentProfile) {
+    document.getElementById("message").textContent =
+      "Please sign in before submitting a request.";
+    return;
+  }
 
-  submitButton.disabled = true;
-  submitButton.textContent = "Submitting...";
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "Sending your request...";
 
   const requestData = {
+    customerUid: auth.currentUser.uid,
     customerName: document.getElementById("customerName").value.trim(),
     description: document.getElementById("description").value.trim(),
     location: document.getElementById("location").value.trim(),
     requestType: document.getElementById("type").value,
-    status: "pending"
+    status: "pending",
+    createdAt: serverTimestamp()
   };
 
   try {
-    if (!window.crypto || !window.crypto.getRandomValues) {
-      throw new Error("Secure tracking codes are not supported by this browser.");
-    }
-
-    const trackingCode = generateTrackingCode();
-
     const requestRef = doc(collection(db, "requests"));
-    const trackingRef = doc(db, "publicTracking", trackingCode);
 
     const batch = writeBatch(db);
-
-    batch.set(requestRef, {
-      ...requestData,
-      trackingCode: trackingCode
-    });
-
-    batch.set(trackingRef, {
-      requestId: requestRef.id,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
+    batch.set(requestRef, requestData);
 
     await batch.commit();
 
-    saveRequestLocally({
-      requestId: requestRef.id,
-      trackingCode: trackingCode
-    });
-
     message.style.color = "#18784f";
     message.textContent =
-      "Your request was successfully received! " +
-      "Your reference is " + requestRef.id +
-      ". Your tracking code is " + trackingCode +
-      ". Keep this code private to check your request later.";
+      "Your request was successfully received! Reference: " +
+      requestRef.id;
 
-    trackingInput.value = trackingCode;
-
-    form.reset();
+    document.getElementById("requestForm").reset();
     document.getElementById("location").value = "Chegutu";
 
-    document.getElementById("myrequests").scrollIntoView({
-      behavior: "smooth"
-    });
-
   } catch (error) {
-    console.error("TSVAGACHECK Firebase error:", error);
+    console.error("Request error:", error);
 
     message.style.color = "#b42318";
     message.textContent =
-      "We could not submit your request. Please try again. Error: " +
-      (error.code || error.message || "Unknown error");
+      "We could not submit your request. Please try again. " +
+      (error.code || "");
 
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit request";
+    button.disabled = false;
+    button.textContent = "Submit request";
   }
 });
 
-// Load saved history when the homepage opens.
-displayRequestHistory();
+// NOTIFICATIONS — connected in the next development stage.
+document.getElementById("bellButton").addEventListener(
+  "click", function() {
+    if (!auth.currentUser) {
+      showMessage("Please sign in to view your notifications.");
+      return;
+    }
+
+    document.getElementById("message").textContent =
+      "Your notification centre is being connected. It will appear here soon.";
+    document.getElementById("request").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+);
 
 </script>
-
 </body>
 </html>
 
