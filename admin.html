@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TSVAGACHECK Admin</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f5f2;color:#172b23}
@@ -15,17 +16,17 @@ main{max-width:850px;margin:auto;padding:18px}
 input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border:1px solid #d6ded8;border-radius:9px;font-size:15px}
 button{background:#102b23;color:white;border:0;font-weight:bold;cursor:pointer}
 button.secondary{background:#e4eee8;color:#102b23}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:wait}
 .hidden{display:none}
 .muted{color:#68766e;font-size:13px}
 .request h3{margin:0 0 12px}
 .tag{display:inline-block;background:#e4eee8;padding:6px 10px;border-radius:20px;font-size:12px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .error{color:#b42318}
 .success{color:#147442}
 @media(max-width:550px){.fields{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -34,31 +35,40 @@ button:disabled{opacity:.5}
 </header>
 
 <main>
+
 <section id="login" class="panel">
 <h2>Administrator Login</h2>
 <p class="muted">Sign in to manage customer requests.</p>
+
 <form id="loginForm">
 <input id="email" type="email" placeholder="Admin email" required>
 <input id="password" type="password" placeholder="Password" required>
-<button type="submit">Sign in</button>
+<button id="loginButton" type="submit">Sign in</button>
 </form>
+
 <p id="loginMessage" class="error"></p>
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="panel">
 <h2>Incoming requests</h2>
 <p id="requestCount">Loading requests...</p>
 <p class="muted">New requests appear automatically while this dashboard is open.</p>
+
 <button class="secondary" id="refreshButton">Refresh requests</button>
 <button id="logoutButton">Sign out</button>
+
 <p id="dashboardMessage" class="muted"></p>
 </div>
+
 <div id="requestsList"></div>
 </section>
+
 </main>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
@@ -98,169 +108,255 @@ const requestsList = document.getElementById("requestsList");
 const requestCount = document.getElementById("requestCount");
 
 let stopListening = null;
+let refreshRequested = false;
 
-document.getElementById("loginForm").addEventListener("submit", async (event) => {
+function showMessage(message,type="muted"){
+dashboardMessage.textContent=message;
+dashboardMessage.className=type;
+}
+
+document.getElementById("loginForm").addEventListener("submit",async(event)=>{
 event.preventDefault();
-loginMessage.textContent = "Signing in...";
 
-try {
+const button=document.getElementById("loginButton");
+button.disabled=true;
+button.textContent="Signing in...";
+loginMessage.textContent="";
+
+try{
 await signInWithEmailAndPassword(
 auth,
 document.getElementById("email").value.trim(),
 document.getElementById("password").value
 );
-loginMessage.textContent = "";
-} catch (error) {
-loginMessage.textContent = "Login failed: " + error.message;
+}catch(error){
+loginMessage.textContent="Login failed: "+error.message;
+}finally{
+button.disabled=false;
+button.textContent="Sign in";
 }
 });
 
-onAuthStateChanged(auth, (user) => {
-if (stopListening) {
+onAuthStateChanged(auth,(user)=>{
+
+if(stopListening){
 stopListening();
-stopListening = null;
+stopListening=null;
 }
 
-if (user) {
+if(user){
 login.classList.add("hidden");
 dashboard.classList.remove("hidden");
 listenForRequests();
-} else {
+}else{
 dashboard.classList.add("hidden");
 login.classList.remove("hidden");
 requestsList.replaceChildren();
+requestCount.textContent="Not signed in";
 }
 });
 
-function addText(parent, tag, value) {
-const element = document.createElement(tag);
-element.textContent = value ?? "";
+function addText(parent,tag,value){
+const element=document.createElement(tag);
+element.textContent=value??"";
 parent.appendChild(element);
 return element;
 }
 
-function listenForRequests() {
-dashboardMessage.textContent = "Connecting to requests...";
-stopListening = onSnapshot(
-collection(db, "requests"),
-(snapshot) => {
+function listenForRequests(){
+
+showMessage("Connecting to requests...");
+
+stopListening=onSnapshot(
+collection(db,"requests"),
+
+(snapshot)=>{
+
 requestsList.replaceChildren();
 
-const pending = snapshot.docs.filter(
-item => (item.data().status || "pending") === "pending"
+const pending=snapshot.docs.filter(
+item=>(item.data().status||"pending")==="pending"
 ).length;
 
-requestCount.textContent =
-snapshot.size + " total requests · " + pending + " pending";
+requestCount.textContent=
+snapshot.size+" total requests · "+pending+" pending";
 
-if (snapshot.empty) {
-addText(requestsList, "p", "No customer requests yet.");
+if(snapshot.empty){
+addText(requestsList,"p","No customer requests yet.");
+showMessage("No customer requests yet.");
 return;
 }
 
-snapshot.forEach((item) => {
-const data = item.data();
-const card = document.createElement("article");
-card.className = "request";
+snapshot.forEach((item)=>{
 
-addText(card, "h3", data.description || "Customer request");
-const badge = addText(card, "span", data.status || "pending");
-badge.className = "tag";
+const data=item.data();
+const card=document.createElement("article");
+card.className="request";
 
-addText(card, "p", "Customer: " + (data.customerName || "Not provided"));
-addText(card, "p", "Location: " + (data.location || "Not provided"));
-addText(card, "p", "Type: " + (data.requestType || "Not specified"));
+addText(card,"h3",data.description||"Customer request");
 
-const supplier = document.createElement("input");
-supplier.placeholder = "Supplier name";
-supplier.value = data.supplierName || "";
+const badge=addText(card,"span",data.status||"pending");
+badge.className="tag";
 
-const price = document.createElement("input");
-price.placeholder = "Confirmed price";
-price.value = data.confirmedPrice || "";
+addText(card,"p","Customer: "+(data.customerName||"Not provided"));
+addText(card,"p","Location: "+(data.location||"Not provided"));
+addText(card,"p","Type: "+(data.requestType||"Not specified"));
 
-const availability = document.createElement("select");
+const supplier=document.createElement("input");
+supplier.placeholder="Supplier name";
+supplier.value=data.supplierName||"";
+
+const price=document.createElement("input");
+price.placeholder="Confirmed price";
+price.value=data.confirmedPrice||"";
+
+const availability=document.createElement("select");
+
 [
 ["not_checked","Not checked"],
 ["available","Available"],
 ["unavailable","Unavailable"]
-].forEach(([value,label]) => {
-const option = document.createElement("option");
-option.value = value;
-option.textContent = label;
+].forEach(([value,label])=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=label;
 availability.appendChild(option);
 });
-availability.value = data.supplierAvailability || "not_checked";
 
-const notes = document.createElement("textarea");
-notes.placeholder = "Supplier notes or customer update";
-notes.value = data.supplierNotes || "";
+availability.value=data.supplierAvailability||"not_checked";
 
-const status = document.createElement("select");
+const notes=document.createElement("textarea");
+notes.placeholder="Supplier notes or customer update";
+notes.value=data.supplierNotes||"";
+
+const status=document.createElement("select");
+
 [
 "pending","checking","found","completed","cancelled"
-].forEach(value => {
-const option = document.createElement("option");
-option.value = value;
-option.textContent = value.charAt(0).toUpperCase() + value.slice(1);
+].forEach(value=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=value.charAt(0).toUpperCase()+value.slice(1);
 status.appendChild(option);
 });
-status.value = data.status || "pending";
 
-addText(card, "label", "Supplier");
+status.value=data.status||"pending";
+
+addText(card,"label","Supplier");
 card.appendChild(supplier);
-addText(card, "label", "Confirmed price");
+
+addText(card,"label","Confirmed price");
 card.appendChild(price);
-addText(card, "label", "Availability");
+
+addText(card,"label","Availability");
 card.appendChild(availability);
-addText(card, "label", "Supplier notes");
+
+addText(card,"label","Supplier notes");
 card.appendChild(notes);
-addText(card, "label", "Request status");
+
+addText(card,"label","Request status");
 card.appendChild(status);
 
-const save = document.createElement("button");
-save.textContent = "Save request update";
+const save=document.createElement("button");
+save.textContent="Save request update";
 
-save.addEventListener("click", async () => {
-save.disabled = true;
-save.textContent = "Saving...";
+let saving=false;
 
-try {
-await updateDoc(doc(db, "requests", item.id), {
-supplierName: supplier.value.trim(),
-confirmedPrice: price.value.trim(),
-supplierAvailability: availability.value,
-supplierNotes: notes.value.trim(),
-status: status.value
-});
-dashboardMessage.textContent = "Request updated successfully.";
-} catch (error) {
-dashboardMessage.textContent = "Update failed: " + error.message;
-} finally {
-save.disabled = false;
-save.textContent = "Save request update";
+save.addEventListener("click",async()=>{
+
+if(saving)return;
+
+saving=true;
+save.disabled=true;
+save.textContent="Saving...";
+showMessage("Sending update to Firebase...");
+
+let completed=false;
+
+const warningTimer=setTimeout(()=>{
+if(!completed){
+save.textContent="Still waiting...";
+showMessage(
+"Firebase has not responded yet. Keep this page open and check your connection.",
+"error"
+);
 }
+},15000);
+
+try{
+
+await updateDoc(doc(db,"requests",item.id),{
+
+supplierName:supplier.value.trim(),
+confirmedPrice:price.value.trim(),
+supplierAvailability:availability.value,
+supplierNotes:notes.value.trim(),
+status:status.value
+
+});
+
+completed=true;
+
+showMessage(
+"Request updated successfully.",
+"success"
+);
+
+}catch(error){
+
+completed=true;
+
+showMessage(
+"Update failed: "+error.message,
+"error"
+);
+
+}finally{
+
+clearTimeout(warningTimer);
+saving=false;
+save.disabled=false;
+save.textContent="Save request update";
+
+}
+
 });
 
 card.appendChild(save);
 requestsList.appendChild(card);
+
 });
 
-dashboardMessage.textContent = "Requests are updating live.";
+showMessage("Requests are updating live.");
+
 },
-(error) => {
-dashboardMessage.textContent = "Database error: " + error.message;
+
+(error)=>{
+showMessage("Database error: "+error.message,"error");
 }
+
 );
+
 }
 
-document.getElementById("refreshButton").addEventListener("click", () => {
-dashboardMessage.textContent = "Live request listener is active.";
+document.getElementById("refreshButton").addEventListener("click",()=>{
+showMessage("Refreshing requests...");
+
+if(stopListening){
+stopListening();
+}
+
+listenForRequests();
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+try{
 await signOut(auth);
+}catch(error){
+showMessage("Sign out failed: "+error.message,"error");
+}
 });
+
 </script>
 </body>
 </html>
