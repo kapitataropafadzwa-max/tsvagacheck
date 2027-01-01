@@ -165,7 +165,7 @@ textarea {min-height:105px;resize:vertical}
   margin-top:17px;
   padding:16px;
 }
-#message {
+#message,#trackingMessage {
   font-size:14px;
   line-height:1.5;
   overflow-wrap:anywhere;
@@ -177,6 +177,7 @@ textarea {min-height:105px;resize:vertical}
   margin-top:12px;
   font-size:13px;
   line-height:1.5;
+  overflow-wrap:anywhere;
 }
 .example-label {
   display:inline-block;
@@ -186,6 +187,46 @@ textarea {min-height:105px;resize:vertical}
   color:#526259;
   font-size:11px;
   font-weight:bold;
+}
+.tracking-form {
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+.tracking-form input {min-width:0}
+.tracking-form button {background:var(--green)}
+.tracking-result {
+  display:none;
+  background:#edf5ef;
+  border:1px solid #d7e9dc;
+  border-radius:12px;
+  padding:15px;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+}
+.tracking-result h4 {margin:0 0 10px}
+.tracking-result p {
+  font-size:13px;
+  line-height:1.6;
+  margin:6px 0;
+}
+.history-item {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:12px;
+  margin-top:10px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.history-item button {
+  margin-top:9px;
+  background:var(--green);
+  padding:9px 12px;
+}
+.small-note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
 }
 nav {
   position:fixed;
@@ -220,6 +261,10 @@ footer {
 }
 @media(min-width:600px) {
   .categories {grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:420px) {
+  .tracking-form {flex-direction:column}
+  .tracking-form button {width:100%}
 }
 </style>
 </head>
@@ -346,8 +391,44 @@ footer {
 <section class="card" id="myrequests">
   <h3>My requests</h3>
   <p class="muted">
-    Your requests are submitted to our database. A personal
-    request-history screen will be added in a later release.
+    Enter your tracking code to check the latest progress of your request.
+  </p>
+
+  <form id="trackingForm">
+    <label for="trackingInput">Your tracking code</label>
+    <div class="tracking-form">
+      <input id="trackingInput"
+        placeholder="Enter your tracking code"
+        autocomplete="off"
+        required>
+      <button type="submit" id="trackingButton">Track request</button>
+    </div>
+  </form>
+
+  <p id="trackingMessage" role="status" aria-live="polite"></p>
+
+  <div id="trackingResult" class="tracking-result">
+    <h4>Request tracking information</h4>
+    <p><strong>Reference:</strong> <span id="trackReference"></span></p>
+    <p><strong>Status:</strong> <span id="trackStatus"></span></p>
+    <p><strong>Supplier:</strong> <span id="trackSupplier">Not yet confirmed</span></p>
+    <p><strong>Confirmed price:</strong> <span id="trackPrice">Not yet available</span></p>
+    <p><strong>Availability:</strong> <span id="trackAvailability">Awaiting supplier confirmation</span></p>
+    <p class="small-note">
+      Information shown here is based on the latest update recorded by TSVAGACHECK.
+    </p>
+  </div>
+
+  <div style="margin-top:22px">
+    <h4>Saved requests on this device</h4>
+    <div id="requestHistory">
+      <p class="small-note">Your saved requests will appear here after submission.</p>
+    </div>
+  </div>
+
+  <p class="small-note">
+    Keep your tracking code private. Anyone with this code may be able
+    to view the limited tracking information for that request.
   </p>
 </section>
 
@@ -361,7 +442,7 @@ footer {
 </section>
 
 <footer>
-  TSVAGACHECK © 2026 · Zimbabwe<br>
+  TSVAGACHECK © 2027 · Zimbabwe<br>
   Discover. Check. Connect.
 </footer>
 
@@ -383,7 +464,9 @@ import { initializeApp } from
 import {
   getFirestore,
   collection,
-  addDoc,
+  doc,
+  getDoc,
+  writeBatch,
   serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -403,6 +486,14 @@ const db = getFirestore(app);
 const form = document.getElementById("requestForm");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
+
+const trackingForm = document.getElementById("trackingForm");
+const trackingInput = document.getElementById("trackingInput");
+const trackingButton = document.getElementById("trackingButton");
+const trackingMessage = document.getElementById("trackingMessage");
+const trackingResult = document.getElementById("trackingResult");
+
+const HISTORY_KEY = "tsvagacheck_request_history";
 
 function setRequestDetails(category) {
   document.getElementById("type").value =
@@ -454,6 +545,178 @@ document.getElementById("quickSearch").addEventListener(
   }
 );
 
+// Generate a high-entropy tracking code.
+function generateTrackingCode() {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+
+  return Array.from(bytes)
+    .map(function(byte) {
+      return byte.toString(16).padStart(2, "0");
+    })
+    .join("");
+}
+
+// Save tracking details on this device.
+function saveRequestLocally(item) {
+  let history = [];
+
+  try {
+    history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (!Array.isArray(history)) history = [];
+  } catch (error) {
+    history = [];
+  }
+
+  history = history.filter(function(entry) {
+    return entry.trackingCode !== item.trackingCode;
+  });
+
+  history.unshift(item);
+  history = history.slice(0, 20);
+
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  displayRequestHistory();
+}
+
+function getRequestHistory() {
+  try {
+    const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(history) ? history : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function displayRequestHistory() {
+  const container = document.getElementById("requestHistory");
+  const history = getRequestHistory();
+
+  container.replaceChildren();
+
+  if (history.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "small-note";
+    empty.textContent = "No saved requests on this device yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  history.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "history-item";
+
+    const reference = document.createElement("p");
+    reference.textContent = "Reference: " + item.requestId;
+
+    const code = document.createElement("p");
+    code.textContent = "Tracking code: " + item.trackingCode;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Check status";
+
+    button.addEventListener("click", function() {
+      trackingInput.value = item.trackingCode;
+      trackRequest(item.trackingCode);
+      document.getElementById("myrequests").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+
+    card.append(reference, code, button);
+    container.appendChild(card);
+  });
+}
+
+// Display only information approved for public tracking.
+function displayTrackingData(data) {
+  document.getElementById("trackReference").textContent =
+    data.requestId || "Not available";
+
+  document.getElementById("trackStatus").textContent =
+    formatStatus(data.status);
+
+  document.getElementById("trackSupplier").textContent =
+    data.supplierName || "Not yet confirmed";
+
+  document.getElementById("trackPrice").textContent =
+    data.confirmedPrice || "Not yet available";
+
+  document.getElementById("trackAvailability").textContent =
+    data.supplierAvailability || "Awaiting supplier confirmation";
+
+  trackingResult.style.display = "block";
+}
+
+function formatStatus(status) {
+  const labels = {
+    pending: "Pending",
+    checking: "Checking availability",
+    found: "Option found",
+    completed: "Completed",
+    cancelled: "Cancelled"
+  };
+
+  return labels[status] || "Status being updated";
+}
+
+// Look up one tracking document by its secret code.
+async function trackRequest(code) {
+  const cleanCode = String(code || "").trim();
+
+  trackingResult.style.display = "none";
+  trackingMessage.style.color = "#526259";
+
+  if (!/^[a-f0-9]{48}$/i.test(cleanCode)) {
+    trackingMessage.textContent =
+      "Please enter a valid 48-character tracking code.";
+    trackingMessage.style.color = "#b42318";
+    return;
+  }
+
+  trackingButton.disabled = true;
+  trackingButton.textContent = "Checking...";
+
+  trackingMessage.textContent = "Checking your request...";
+
+  try {
+    const trackingRef = doc(db, "publicTracking", cleanCode);
+    const snapshot = await getDoc(trackingRef);
+
+    if (!snapshot.exists()) {
+      trackingMessage.textContent =
+        "We could not find this tracking code. Please check it and try again.";
+      trackingMessage.style.color = "#b42318";
+      return;
+    }
+
+    const data = snapshot.data();
+
+    displayTrackingData(data);
+
+    trackingMessage.textContent = "Your request information was found.";
+    trackingMessage.style.color = "#18784f";
+
+  } catch (error) {
+    console.error("Tracking lookup error:", error);
+
+    trackingMessage.textContent =
+      "Unable to check your request right now. Please try again.";
+    trackingMessage.style.color = "#b42318";
+
+  } finally {
+    trackingButton.disabled = false;
+    trackingButton.textContent = "Track request";
+  }
+}
+
+trackingForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  await trackRequest(trackingInput.value);
+});
+
+// Submit the private request and public tracking document together.
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -472,18 +735,50 @@ form.addEventListener("submit", async function(event) {
   };
 
   try {
-    const result = await addDoc(
-      collection(db, "requests"),
-      requestData
-    );
+    if (!window.crypto || !window.crypto.getRandomValues) {
+      throw new Error("Secure tracking codes are not supported by this browser.");
+    }
+
+    const trackingCode = generateTrackingCode();
+
+    const requestRef = doc(collection(db, "requests"));
+    const trackingRef = doc(db, "publicTracking", trackingCode);
+
+    const batch = writeBatch(db);
+
+    batch.set(requestRef, {
+      ...requestData,
+      trackingCode: trackingCode
+    });
+
+    batch.set(trackingRef, {
+      requestId: requestRef.id,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    await batch.commit();
+
+    saveRequestLocally({
+      requestId: requestRef.id,
+      trackingCode: trackingCode
+    });
 
     message.style.color = "#18784f";
     message.textContent =
-      "Your request was successfully received! Reference: " +
-      result.id;
+      "Your request was successfully received! " +
+      "Your reference is " + requestRef.id +
+      ". Your tracking code is " + trackingCode +
+      ". Keep this code private to check your request later.";
+
+    trackingInput.value = trackingCode;
 
     form.reset();
     document.getElementById("location").value = "Chegutu";
+
+    document.getElementById("myrequests").scrollIntoView({
+      behavior: "smooth"
+    });
 
   } catch (error) {
     console.error("TSVAGACHECK Firebase error:", error);
@@ -491,7 +786,7 @@ form.addEventListener("submit", async function(event) {
     message.style.color = "#b42318";
     message.textContent =
       "We could not submit your request. Please try again. Error: " +
-      error.code;
+      (error.code || error.message || "Unknown error");
 
   } finally {
     submitButton.disabled = false;
@@ -499,7 +794,11 @@ form.addEventListener("submit", async function(event) {
   }
 });
 
+// Load saved history when the homepage opens.
+displayRequestHistory();
+
 </script>
 
 </body>
 </html>
+
