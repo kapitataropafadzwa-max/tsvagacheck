@@ -1,66 +1,169 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TSVAGACHECK Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b23">
+<title>TSVAGACHECK | Admin Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f2;color:#102b23}
-header{background:#102b23;color:white;padding:20px}
-header h2{margin:0}header p{color:#b8d8c7;margin-bottom:0}
-main{max-width:850px;margin:auto;padding:17px}
-.panel,.request{background:white;padding:17px;border-radius:13px;margin-bottom:15px}
-input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #d6ded8;border-radius:9px;font-size:14px;font-family:inherit}
-textarea{min-height:80px}
-button{background:#102b23;color:white;border:0;font-weight:bold;cursor:pointer}
+body{margin:0;background:#f4f5f2;color:#172b23;font-family:Arial,sans-serif}
+header{background:#102b23;color:white;padding:18px}
+.wrap{max-width:1100px;margin:auto;padding:18px 13px 50px}
+.panel{background:white;border:1px solid #dfe6e1;border-radius:14px;padding:17px;margin-bottom:15px}
+h1{font-size:23px;margin:0 0 5px}
+h2{font-size:19px;margin-top:0}
+h3{font-size:15px}
+.muted{font-size:13px;color:#68766f}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:9px;font:inherit;background:white}
+textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{background:#237653;color:white}
+.secondary{background:#e5f2eb;color:#102b23}
+.danger{background:#fee4e2;color:#a22}
 button:disabled{opacity:.5}
-.secondary{background:#e4eee8;color:#102b23}
-.hidden{display:none}
-.muted{color:#68766e;font-size:13px;line-height:1.5}
-.request h3{margin-top:0}
-.tag{display:inline-block;background:#e4eee8;padding:6px 10px;border-radius:20px;font-size:12px}
-label{display:block;font-size:13px;font-weight:bold;margin-top:12px}
-.error{color:#b42318}.success{color:#147442}
-.reference{background:#edf5ef;padding:10px;border-radius:9px;font-size:12px;overflow-wrap:anywhere}
-hr{border:0;border-top:1px solid #e5eae6;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.card{border:1px solid #dfe6e1;border-radius:11px;padding:13px;margin:11px 0}
+.badge{display:inline-block;background:#e5f2eb;color:#17613a;border-radius:20px;padding:5px 9px;font-size:11px}
+.notice{padding:12px;border-radius:9px;background:#fff4db;color:#76520b;font-size:13px}
+.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:#e5f2eb;color:#102b23}
+.tabs button.active{background:#102b23;color:white}
+#message{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10;width:90%;max-width:420px}
+.toast{background:#102b23;color:white;padding:13px;border-radius:10px}
+.small{font-size:12px;color:#68766f}
 </style>
 </head>
 <body>
+
 <header>
- <h2>TSVAGACHECK</h2>
- <p>Private Administration Dashboard</p>
-</header>
-<main>
-<section id="login" class="panel">
- <h2>Administrator Login</h2>
- <p class="muted">Sign in to manage customer requests.</p>
- <form id="loginForm">
-  <input id="email" type="email" placeholder="Admin email" required>
-  <input id="password" type="password" placeholder="Password" required>
-  <button id="loginButton">Sign in</button>
- </form>
- <p id="loginMessage" class="error"></p>
-</section>
-
-<section id="dashboard" class="hidden">
- <div class="panel">
-  <h2>Incoming requests</h2>
-  <p id="requestCount">Loading requests...</p>
-  <p class="muted">New requests appear automatically while this dashboard is open.</p>
-  <button class="secondary" id="refreshButton">Refresh requests</button>
-  <button id="logoutButton">Sign out</button>
-  <p id="dashboardMessage" class="muted"></p>
+ <div style="max-width:1100px;margin:auto">
+  <h1>TSVAGACHECK <span style="color:#8ee2b1">ADMIN</span></h1>
+  <div class="muted" style="color:#c8ded3">Administration and request management</div>
  </div>
- <div id="requestsList"></div>
-</section>
-</main>
+</header>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,onSnapshot,doc,updateDoc,addDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+<div id="message"></div>
 
+<div class="wrap">
+ <section id="loginPanel" class="panel">
+  <h2>Administrator sign in</h2>
+  <p class="muted">Use your authorised TSVAGACHECK administrator account.</p>
+  <form onsubmit="adminLogin(event)">
+   <label>Email address</label>
+   <input id="email" type="email" required>
+   <label>Password</label>
+   <input id="password" type="password" required>
+   <br><br>
+   <button class="primary" id="loginBtn" style="width:100%">Sign in</button>
+  </form>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <div class="panel">
+   <div class="row">
+    <div>
+     <h2>Dashboard overview</h2>
+     <div class="muted" id="adminEmail"></div>
+    </div>
+    <button class="danger" onclick="logout()">Sign out</button>
+   </div>
+   <div class="grid">
+    <div class="card"><div class="muted">Total requests</div><h2 id="totalRequests">0</h2></div>
+    <div class="card"><div class="muted">Pending</div><h2 id="pendingRequests">0</h2></div>
+    <div class="card"><div class="muted">Quoted</div><h2 id="quotedRequests">0</h2></div>
+    <div class="card"><div class="muted">Completed</div><h2 id="completedRequests">0</h2></div>
+   </div>
+  </div>
+
+  <div class="tabs">
+   <button class="active" onclick="showTab('requests',this)">Requests</button>
+   <button onclick="showTab('suppliers',this)">Suppliers</button>
+   <button onclick="showTab('payments',this)">Payments</button>
+   <button onclick="showTab('settings',this)">Settings</button>
+  </div>
+
+  <section id="requestsTab" class="panel">
+   <h2>Customer requests</h2>
+   <p class="muted">Review requests and record supplier-confirmed details.</p>
+   <div class="row">
+    <input id="requestSearch" placeholder="Search requests..." oninput="renderRequests()">
+    <select id="statusFilter" onchange="renderRequests()">
+     <option value="">All statuses</option>
+     <option value="pending">Pending</option>
+     <option value="checking">Checking supplier</option>
+     <option value="quoted">Quoted</option>
+     <option value="in_progress">In progress</option>
+     <option value="completed">Completed</option>
+     <option value="cancelled">Cancelled</option>
+    </select>
+   </div>
+   <div id="requestList"><p class="muted">Loading requests...</p></div>
+  </section>
+
+  <section id="suppliersTab" class="panel hidden">
+   <h2>Supplier directory</h2>
+   <p class="muted">Keep supplier records for internal administration.</p>
+   <form onsubmit="addSupplier(event)">
+    <label>Supplier / business name</label>
+    <input id="supplierName" required maxlength="100">
+    <label>Category</label>
+    <select id="supplierCategory">
+     <option>Fashion</option><option>Shoes</option><option>Electronics</option>
+     <option>Home and Living</option><option>Services</option>
+     <option>Food and Drinks</option><option>Groceries</option><option>Other</option>
+    </select>
+    <label>Location</label>
+    <input id="supplierLocation" required maxlength="100">
+    <label>Private contact details (admin only)</label>
+    <input id="supplierContact" maxlength="100" placeholder="Phone or WhatsApp">
+    <label>Internal notes</label>
+    <textarea id="supplierNotes" maxlength="500"></textarea>
+    <br><br>
+    <button class="primary" id="supplierBtn">Add supplier</button>
+   </form>
+   <hr>
+   <h3>Saved suppliers</h3>
+   <div id="supplierList">Loading suppliers...</div>
+  </section>
+
+  <section id="paymentsTab" class="panel hidden">
+   <h2>EcoCash payment settings</h2>
+   <div class="notice">Real customer payments are not enabled. Do not ask customers to send money until the merchant arrangement and account name have been verified and authorised.</div>
+   <p><b>Proposed EcoCash number:</b> 0785676365</p>
+   <p><b>WhatsApp payment support:</b> 0714562509</p>
+   <p class="muted">Payment account name: awaiting confirmation.</p>
+   <p class="muted">Payment verification must be checked against the authorised merchant account record, not screenshots alone.</p>
+  </section>
+
+  <section id="settingsTab" class="panel hidden">
+   <h2>Platform settings</h2>
+   <div class="card">
+    <b>Customer support WhatsApp</b>
+    <p>0714562509</p>
+   </div>
+   <div class="card">
+    <b>EcoCash number (not yet enabled)</b>
+    <p>0785676365</p>
+   </div>
+   <div class="card">
+    <b>Standard markup</b>
+    <p>10% on supplier-confirmed prices.</p>
+   </div>
+   <div class="notice">Always confirm supplier availability and exact pricing before sending a quotation to a customer.</div>
+  </section>
+ </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
 const firebaseConfig={
  apiKey:"AIzaSyCavM774a0gc_y6kHGEP88_woKPu3j4L-Q",
  authDomain:"tsvagacheck-c57dd.firebaseapp.com",
@@ -69,124 +172,220 @@ const firebaseConfig={
  messagingSenderId:"1027163231595",
  appId:"1:1027163231595:web:0f69b1149c99330b73682e"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);
-let stopListening=null;
 
-function showMessage(message,type="muted"){
- $("dashboardMessage").textContent=message;
- $("dashboardMessage").className=type;
+const ADMIN_UID="TkkTOl5KHLTvYoNMrQGNV9A152z2";
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+let allRequests=[];
+let allSuppliers=[];
+let requestUnsubscribe=null;
+let supplierUnsubscribe=null;
+
+function toast(message){
+ const el=document.getElementById("message");
+ el.innerHTML='<div class="toast">'+esc(message)+'</div>';
+ setTimeout(()=>el.innerHTML="",3500);
 }
-function addText(parent,tag,value){
- const el=document.createElement(tag);el.textContent=value??"";parent.appendChild(el);return el;
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function makeInput(placeholder,value=""){
- const el=document.createElement("input");el.placeholder=placeholder;el.value=value;return el;
+function adminLogin(e){
+ e.preventDefault();
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+ auth.signInWithEmailAndPassword(
+  document.getElementById("email").value.trim(),
+  document.getElementById("password").value
+ ).catch(err=>toast(err.message)).finally(()=>btn.disabled=false);
 }
-function makeSelect(options,current){
- const el=document.createElement("select");
- options.forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;el.appendChild(op)});
- el.value=current;return el;
-}
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();const button=$("loginButton");button.disabled=true;button.textContent="Signing in...";
- $("loginMessage").textContent="";
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(err){$("loginMessage").textContent="Login failed: "+err.message}
- finally{button.disabled=false;button.textContent="Sign in"}
-});
-onAuthStateChanged(auth,user=>{
- if(stopListening){stopListening();stopListening=null}
- if(user){
-  $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");listenForRequests();
- }else{
-  $("dashboard").classList.add("hidden");$("login").classList.remove("hidden");
-  $("requestsList").replaceChildren();$("requestCount").textContent="Not signed in";
+function logout(){auth.signOut();}
+auth.onAuthStateChanged(async user=>{
+ if(requestUnsubscribe)requestUnsubscribe();
+ if(supplierUnsubscribe)supplierUnsubscribe();
+ requestUnsubscribe=null;
+ supplierUnsubscribe=null;
+ if(!user){
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  return;
  }
+ if(user.uid!==ADMIN_UID){
+  toast("This account is not authorised as an administrator.");
+  await auth.signOut();
+  return;
+ }
+ document.getElementById("loginPanel").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("adminEmail").textContent=user.email||"Administrator";
+ listenRequests();
+ listenSuppliers();
 });
-function listenForRequests(){
- showMessage("Connecting to customer requests...");
- stopListening=onSnapshot(collection(db,"requests"),snapshot=>{
-  const list=$("requestsList");list.replaceChildren();
-  const pending=snapshot.docs.filter(x=>(x.data().status||"pending")==="pending").length;
-  $("requestCount").textContent=snapshot.size+" total requests · "+pending+" pending";
-  if(snapshot.empty){addText(list,"p","No customer requests yet.");return}
-  snapshot.forEach(item=>{
-   const data=item.data(),card=document.createElement("article");card.className="request";
-   addText(card,"h3",data.description||"Customer request");
-   const badge=addText(card,"span",data.status||"pending");badge.className="tag";
-   addText(card,"p","Customer: "+(data.customerName||"Not provided"));
-   addText(card,"p","Location: "+(data.location||"Not provided"));
-   addText(card,"p","Type: "+(data.requestType||"Not specified"));
-   if(data.phoneNumber)addText(card,"p","Customer phone: "+data.phoneNumber);
-   const ref=addText(card,"p","Request reference: "+item.id);ref.className="reference";
-
-   const supplier=makeInput("Supplier name",data.supplierName||"");
-   const price=makeInput("Confirmed price",data.confirmedPrice||"");
-   const availability=makeSelect([
-    ["not_checked","Not checked"],["available","Available"],["unavailable","Unavailable"]
-   ],data.supplierAvailability||"not_checked");
-   const notes=document.createElement("textarea");notes.placeholder="Private supplier notes";notes.value=data.supplierNotes||"";
-   const status=makeSelect([
-    ["pending","Pending"],["checking","Checking"],["found","Found"],["completed","Completed"],["cancelled","Cancelled"]
-   ],data.status||"pending");
-
-   addText(card,"label","Supplier");card.appendChild(supplier);
-   addText(card,"label","Confirmed price");card.appendChild(price);
-   addText(card,"label","Availability");card.appendChild(availability);
-   addText(card,"label","Private supplier notes");card.appendChild(notes);
-   addText(card,"label","Request status");card.appendChild(status);
-
-   const save=document.createElement("button");save.textContent="Save request update";
-   save.onclick=async()=>{
-    save.disabled=true;save.textContent="Saving...";
-    try{
-     await updateDoc(doc(db,"requests",item.id),{
-      supplierName:supplier.value.trim(),
-      confirmedPrice:price.value.trim(),
-      supplierAvailability:availability.value,
-      supplierNotes:notes.value.trim(),
-      status:status.value,
-      updatedAt:serverTimestamp()
-     });
-     showMessage("Request update saved.","success");
-    }catch(err){showMessage("Update failed: "+err.message,"error")}
-    finally{save.disabled=false;save.textContent="Save request update"}
-   };
-   card.appendChild(save);
-
-   const divider=document.createElement("hr");card.appendChild(divider);
-   addText(card,"h3","Send customer notification");
-   const title=makeInput("Notification title","Request update");
-   const message=document.createElement("textarea");message.placeholder="Write a message for this customer...";
-   addText(card,"label","Message title");card.appendChild(title);
-   addText(card,"label","Message");card.appendChild(message);
-   const send=document.createElement("button");send.textContent="Send notification";
-   send.onclick=async()=>{
-    if(!data.customerUid){showMessage("This older request has no customer account linked. The customer must submit a new request while signed in.","error");return}
-    if(!title.value.trim()||!message.value.trim()){showMessage("Enter both a title and a message.","error");return}
-    send.disabled=true;send.textContent="Sending...";
-    try{
-     await addDoc(collection(db,"users",data.customerUid,"notifications"),{
-      title:title.value.trim(),
-      message:message.value.trim(),
-      requestId:item.id,
-      createdAt:serverTimestamp(),
-      read:false
-     });
-     showMessage("Notification sent to the customer's in-app bell.","success");
-     message.value="";
-    }catch(err){showMessage("Notification failed: "+err.message,"error")}
-    finally{send.disabled=false;send.textContent="Send notification"}
-   };
-   card.appendChild(send);
-   list.appendChild(card);
-  });
-  showMessage("Customer requests are updating live.");
- },err=>showMessage("Database error: "+err.message,"error"));
+function showTab(name,button){
+ ["requests","suppliers","payments","settings"].forEach(t=>{
+  document.getElementById(t+"Tab").classList.toggle("hidden",t!==name);
+ });
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 }
-$("refreshButton").onclick=()=>{if(stopListening)stopListening();listenForRequests()};
-$("logoutButton").onclick=()=>signOut(auth);
+function listenRequests(){
+ requestUnsubscribe=db.collection("requests").onSnapshot(snapshot=>{
+  allRequests=[];
+  snapshot.forEach(doc=>allRequests.push({id:doc.id,...doc.data()}));
+  allRequests.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  renderRequests();
+  updateStats();
+ },err=>toast("Request loading error: "+err.message));
+}
+function updateStats(){
+ document.getElementById("totalRequests").textContent=allRequests.length;
+ document.getElementById("pendingRequests").textContent=allRequests.filter(r=>r.status==="pending").length;
+ document.getElementById("quotedRequests").textContent=allRequests.filter(r=>r.status==="quoted").length;
+ document.getElementById("completedRequests").textContent=allRequests.filter(r=>r.status==="completed").length;
+}
+function renderRequests(){
+ const term=document.getElementById("requestSearch").value.toLowerCase();
+ const status=document.getElementById("statusFilter").value;
+ const filtered=allRequests.filter(r=>{
+  const text=[r.customerName,r.description,r.location,r.category,r.id].join(" ").toLowerCase();
+  return text.includes(term)&&(!status||r.status===status);
+ });
+ const target=document.getElementById("requestList");
+ if(!filtered.length){
+  target.innerHTML='<p class="muted">No matching requests.</p>';
+  return;
+ }
+ target.innerHTML=filtered.map(r=>`
+ <article class="card">
+  <div class="row">
+   <b>${esc(r.category||r.requestType||"Request")}</b>
+   <span class="badge">${esc(r.status||"pending").replaceAll("_"," ")}</span>
+  </div>
+  <p>${esc(r.description)}</p>
+  <p class="small">Customer: ${esc(r.customerName||"Customer")}<br>
+  Location: ${esc(r.location||"-")}<br>
+  Customer UID: ${esc(r.customerUid||"Legacy request")}<br>
+  Contact: ${esc(r.phoneNumber||"Not supplied")}<br>
+  Request ID: ${esc(r.id)}</p>
+  <label>Supplier name</label>
+  <input id="name_${r.id}" value="${esc(r.supplierName||"")}" placeholder="Supplier name">
+  <label>Supplier availability</label>
+  <select id="availability_${r.id}">
+   <option value="Awaiting supplier confirmation">Awaiting supplier confirmation</option>
+   <option value="Available" ${r.supplierAvailability==="Available"?"selected":""}>Available</option>
+   <option value="Unavailable" ${r.supplierAvailability==="Unavailable"?"selected":""}>Unavailable</option>
+   <option value="Limited stock" ${r.supplierAvailability==="Limited stock"?"selected":""}>Limited stock</option>
+  </select>
+  <label>Supplier-confirmed price (number)</label>
+  <input id="price_${r.id}" type="number" min="0" step="0.01" value="${r.confirmedPrice??""}" placeholder="e.g. 25">
+  <label>Supplier notes</label>
+  <textarea id="notes_${r.id}" maxlength="500">${esc(r.supplierNotes||"")}</textarea>
+  <label>Request status</label>
+  <select id="status_${r.id}">
+   ${["pending","checking","quoted","in_progress","completed","cancelled"].map(s=>`<option value="${s}" ${r.status===s?"selected":""}>${s.replaceAll("_"," ")}</option>`).join("")}
+  </select>
+  <div class="notice" id="quote_${r.id}">
+   ${r.quotePrice!==undefined&&r.quotePrice!==null?
+    "Customer quotation: "+esc(Number(r.quotePrice).toFixed(2)):
+    "Enter a supplier-confirmed price to calculate the customer quotation at 10% markup."}
+  </div>
+  <div class="row">
+   <button class="primary" onclick="saveRequest('${r.id}')">Save update</button>
+   <button class="secondary" onclick="sendCustomerNotification('${r.id}')">Notify customer</button>
+  </div>
+ </article>`).join("");
+}
+async function saveRequest(id){
+ const r=allRequests.find(x=>x.id===id);
+ if(!r)return;
+ const availability=document.getElementById("availability_"+id).value;
+ const raw=document.getElementById("price_"+id).value;
+ const supplierName=document.getElementById("name_"+id).value.trim();
+ const notes=document.getElementById("notes_"+id).value.trim();
+ const status=document.getElementById("status_"+id).value;
+ const update={
+  supplierName:supplierName,
+  supplierAvailability:availability,
+  supplierNotes:notes,
+  status:status,
+  updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ if(raw!==""){
+  const price=Number(raw);
+  if(!Number.isFinite(price)||price<0){toast("Enter a valid supplier price.");return;}
+  update.confirmedPrice=price;
+  update.markupPercent=10;
+  update.quotePrice=Number((price*1.10).toFixed(2));
+ }
+ try{
+  await db.collection("requests").doc(id).update(update);
+  toast("Request updated successfully.");
+ }catch(err){toast("Update failed: "+err.message);}
+}
+async function sendCustomerNotification(id){
+ const r=allRequests.find(x=>x.id===id);
+ if(!r||!r.customerUid){toast("This request has no customer account linked to it.");return;}
+ const message=prompt("Enter the notification message for the customer:");
+ if(!message||!message.trim())return;
+ try{
+  await db.collection("users").doc(r.customerUid).collection("notifications").add({
+   title:"TSVAGACHECK request update",
+   message:message.trim(),
+   requestId:id,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   read:false
+  });
+  toast("In-app notification sent.");
+ }catch(err){toast("Notification failed: "+err.message);}
+}
+function listenSuppliers(){
+ supplierUnsubscribe=db.collection("suppliers").onSnapshot(snapshot=>{
+  allSuppliers=[];
+  snapshot.forEach(doc=>allSuppliers.push({id:doc.id,...doc.data()}));
+  renderSuppliers();
+ },err=>toast("Supplier loading error: "+err.message));
+}
+function renderSuppliers(){
+ const target=document.getElementById("supplierList");
+ if(!allSuppliers.length){
+  target.innerHTML='<p class="muted">No suppliers have been added yet.</p>';
+  return;
+ }
+ target.innerHTML=allSuppliers.map(s=>`
+ <div class="card">
+  <b>${esc(s.name)}</b>
+  <p class="small">${esc(s.category)} · ${esc(s.location)}</p>
+  <p class="small">Private contact: ${esc(s.contact||"Not supplied")}</p>
+  <p class="small">${esc(s.notes||"")}</p>
+  <button class="danger" onclick="deleteSupplier('${s.id}')">Delete supplier</button>
+ </div>`).join("");
+}
+async function addSupplier(e){
+ e.preventDefault();
+ const btn=document.getElementById("supplierBtn");
+ btn.disabled=true;
+ try{
+  await db.collection("suppliers").add({
+   name:document.getElementById("supplierName").value.trim(),
+   category:document.getElementById("supplierCategory").value,
+   location:document.getElementById("supplierLocation").value.trim(),
+   contact:document.getElementById("supplierContact").value.trim(),
+   notes:document.getElementById("supplierNotes").value.trim(),
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  e.target.reset();
+  toast("Supplier added.");
+ }catch(err){toast("Could not add supplier: "+err.message);}
+ finally{btn.disabled=false;}
+}
+async function deleteSupplier(id){
+ if(!confirm("Delete this supplier record?"))return;
+ try{
+  await db.collection("suppliers").doc(id).delete();
+  toast("Supplier deleted.");
+ }catch(err){toast(err.message);}
+}
 </script>
 </body>
 </html>
